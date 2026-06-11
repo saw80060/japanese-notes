@@ -285,6 +285,19 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
         <div class="row"><div class="row-jp">ごちそうさまでした。</div><div class="row-zh">謝謝招待，吃得很滿足。</div></div>
       </div>
     </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#dcfce7" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#15803d">遅刻の電話</span>
+        <span class="acc-icon" style="color:#15803d">−</span>
+      </button>
+      <div class="acc-body open">
+        <div class="row"><div class="row-jp">すみませんが、<ruby>今夜<rt>こんや</rt></ruby>7<ruby>時<rt>じ</rt></ruby>に3<ruby>人<rt>にん</rt></ruby>で<ruby>予約<rt>よやく</rt></ruby>した<ruby>余<rt>よ</rt></ruby>です。</div><div class="row-zh">不好意思，我是今晚7點預約3位的余。</div></div>
+        <div class="row"><div class="row-jp">30<ruby>分<rt>ふん</rt></ruby>ほど<ruby>遅<rt>おく</rt></ruby>れます。</div><div class="row-zh">我們大約會晚30分鐘。</div></div>
+        <div class="row"><div class="row-jp">ちょっと<ruby>待<rt>ま</rt></ruby>ってくださいませんか。</div><div class="row-zh">可以請您稍等一下嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>予約<rt>よやく</rt></ruby>をそのままお<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="row-zh">麻煩保留我的預約。</div></div>
+        <div class="row"><div class="row-jp">キャンセルしないでいただけますか。</div><div class="row-zh">可以不要取消嗎？</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- 日常 -->
@@ -340,6 +353,32 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
         <div class="row"><div class="row-jp">お<ruby>足元<rt>あしもと</rt></ruby>にご<ruby>注意<rt>ちゅうい</rt></ruby>ください。</div><div class="row-zh">請注意腳下。</div></div>
         <div class="row"><div class="row-jp"><ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>は、お<ruby>足元<rt>あしもと</rt></ruby>にご<ruby>注意<rt>ちゅうい</rt></ruby>ください。</div><div class="row-zh">雨天請注意腳下。</div></div>
         <div class="row"><div class="row-jp"><ruby>階段<rt>かいだん</rt></ruby>では、お<ruby>足元<rt>あしもと</rt></ruby>にご<ruby>注意<rt>ちゅうい</rt></ruby>ください。</div><div class="row-zh">樓梯處請注意腳下。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">位置・存在</span>
+        <span class="acc-icon" style="color:#6d28d9">−</span>
+      </button>
+      <div class="acc-body open">
+        <div class="row"><div class="row-jp"><ruby>田中<rt>たなか</rt></ruby>さんは<ruby>会議室<rt>かいぎしつ</rt></ruby>にいます。</div><div class="row-zh">田中先生在會議室。</div></div>
+        <div class="row"><div class="row-jp"><ruby>田中<rt>たなか</rt></ruby>さんと<ruby>鈴木<rt>すずき</rt></ruby>さんは<ruby>会議室<rt>かいぎしつ</rt></ruby>にいます。</div><div class="row-zh">田中先生和鈴木先生在會議室。</div></div>
+        <div class="row"><div class="row-jp"><ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>本<rt>ほん</rt></ruby>があります。</div><div class="row-zh">桌上有一本書。</div></div>
+        <div class="row"><div class="row-jp"><ruby>机<rt>つくえ</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<ruby>財布<rt>さいふ</rt></ruby>があります。</div><div class="row-zh">桌上有錢包。</div></div>
+        <div class="row"><div class="row-jp"><ruby>机<rt>つくえ</rt></ruby>の<ruby>下<rt>した</rt></ruby>に<ruby>猫<rt>ねこ</rt></ruby>がいます。</div><div class="row-zh">桌下有一隻貓。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">鼓勵・讚美</span>
+        <span class="acc-icon" style="color:#6d28d9">−</span>
+      </button>
+      <div class="acc-body open">
+        <div class="row"><div class="row-jp">すごいですね。</div><div class="row-zh">好厲害喔！</div></div>
+        <div class="row"><div class="row-jp">さすがですね。</div><div class="row-zh">真不愧是你！</div></div>
+        <div class="row"><div class="row-jp"><ruby>上手<rt>じょうず</rt></ruby>ですね。</div><div class="row-zh">做得很好呢！</div></div>
+        <div class="row"><div class="row-jp">いいですね。</div><div class="row-zh">很好耶！</div></div>
+        <div class="row"><div class="row-jp"><ruby>頑張<rt>がんば</rt></ruby>りましたね。</div><div class="row-zh">你很努力呢！／辛苦了！</div></div>
       </div>
     </div>
   </div>
@@ -663,6 +702,18 @@ const patterns = [
     examples:[{jp:"寝（ね）過（す）ぎました。",zh:"睡太久了。"},{jp:"お金（かね）を使（つか）い過（す）ぎました。",zh:"錢花得太多了。"},{jp:"大（おお）きすぎます。",zh:"太大了。"}]},
   { pattern:"〜のほうが〜", meaning:"〜比較〜", note:"比較兩者時使用",
     examples:[{jp:"黒（くろ）のほうがいいです。",zh:"黑色比較好。"},{jp:"こっちのほうが落（お）ち着（つ）いています。",zh:"這個比較沉穩。"}]},
+  { pattern:"〜から（理由）", meaning:"因為〜所以〜（說明理由）", note:"から比ので更口語；ので較正式禮貌",
+    examples:[{jp:"友達（ともだち）と約束（やくそく）があるから、残業（ざんぎょう）しません。",zh:"因為和朋友有約，所以不加班。"},{jp:"具合（ぐあい）が悪（わる）いから、パーティーに行（い）きません。",zh:"因為身體不舒服，所以不去派對。"},{jp:"おいしいから、また来（き）ます。",zh:"因為好吃，所以還會再來。"}],
+    extra:[{label:"から vs ので",desc:"〜から（口語、直接）／〜ので（正式、禮貌）　意思相同，場合不同"},{label:"語順",desc:"理由＋から、結果 → 前半說原因，後半說結論"}]},
+  { pattern:"〜は〜にいます／あります", meaning:"〜在〜（存在的位置）", note:"人・動物 → にいます　物品 → にあります",
+    examples:[{jp:"田中（たなか）さんは会議室（かいぎしつ）にいます。",zh:"田中先生在會議室。"},{jp:"机（つくえ）の上（うえ）に本（ほん）があります。",zh:"桌上有一本書。"},{jp:"机（つくえ）の下（した）に猫（ねこ）がいます。",zh:"桌下有一隻貓。"}],
+    extra:[{label:"位置詞",desc:"上（うえ）上面／下（した）下面／中（なか）裡面／前（まえ）前面／後（うし）ろ後面／隣（となり）隔壁"},{label:"いる vs ある",desc:"いる＝有生命（人・動物）／ある＝無生命（物品）"}]},
+  { pattern:"〜てくださいませんか", meaning:"可以請您〜嗎？（比てください更禮貌）", note:"禮貌程度：てください ＜ てくださいませんか ＜ ていただけますか",
+    examples:[{jp:"ゆっくり話（はな）してくださいませんか。",zh:"可以請您慢慢說嗎？"},{jp:"写真（しゃしん）を撮（と）ってくださいませんか。",zh:"可以請您幫我拍照嗎？"},{jp:"ちょっと待（ま）ってくださいませんか。",zh:"可以請您稍等一下嗎？"}],
+    extra:[{label:"禮貌三段階",desc:"ください（普通）→ くださいませんか（禮貌）→ いただけますか（最正式）"},{label:"使う場面",desc:"對客人、長輩、不熟的人說話時使用くださいませんか更自然"}]},
+  { pattern:"働（はたら）いています vs 勤（つと）めています", meaning:"在工作 vs 任職於", note:"意思相近但用法不同，都是描述目前工作狀態",
+    examples:[{jp:"会社（かいしゃ）で働（はたら）いています。",zh:"在公司工作。（強調工作地點）"},{jp:"銀行（ぎんこう）で働（はたら）いています。",zh:"在銀行工作。"},{jp:"銀行（ぎんこう）に勤（つと）めています。",zh:"在銀行任職。（強調所屬公司）"},{jp:"日本（にほん）の会社（かいしゃ）に勤（つと）めています。",zh:"在日本公司任職。"}],
+    extra:[{label:"で働く",desc:"〜で働いています＝在〜地方工作（助詞用で）"},{label:"に勤める",desc:"〜に勤めています＝任職於〜（助詞用に）"},{label:"自然な使い方",desc:"「どちらにお勤めですか？」（您在哪裡高就？）→ 常用禮貌表達"}]},
   { pattern:"〜がかかります", meaning:"花費〜（時間・金錢）", note:"時間がかかる／お金がかかる → 主語後接が，不是を",
     examples:[{jp:"料理（りょうり）は10分（じゅっぷん）かかります。",zh:"料理要10分鐘。"},{jp:"御朱印（ごしゅいん）は500円（えん）かかります。",zh:"御朱印要500日圓。"},{jp:"ここから駅（えき）まで30分（さんじゅっぷん）かかります。",zh:"到車站要30分鐘。"},{jp:"この修理（しゅうり）は3日（みっか）かかります。",zh:"這個維修要3天。"}],
     extra:[{label:"かかる とは",desc:"かかる＝花費、需要 → 時間・お金・日数どれも使える"},{label:"時間がかかる",desc:"時間（じかん）がかかります＝花時間　例：時間がかかってすみません（花了時間很抱歉）"},{label:"お金がかかる",desc:"お金（かね）がかかります＝花錢　例：修理にお金がかかります（維修要花錢）"}]},
@@ -764,6 +815,18 @@ const vocab = [
     {jp:"秘密（ひみつ）",zh:"秘密"},{jp:"嘘（うそ）",zh:"謊言"},
     {jp:"建前（たてまえ）",zh:"場面話"},{jp:"本音（ほんね）",zh:"真心話"},
     {jp:"時間（じかん）がかかる",zh:"花時間"},{jp:"お金（かね）がかかる",zh:"花錢"}]},
+  { label:"家族・身邊的人", emoji:"👨‍👩‍👦", words:[
+    {jp:"家族（かぞく）",zh:"家人"},{jp:"息子（むすこ）",zh:"兒子"},
+    {jp:"娘（むすめ）",zh:"女兒"},{jp:"子供（こども）",zh:"小孩"},
+    {jp:"奥（おく）さん",zh:"太太（對方的）"},{jp:"主人（しゅじん）",zh:"先生／老公（自己的）"},
+    {jp:"両親（りょうしん）",zh:"父母"},{jp:"兄（あに）",zh:"哥哥（自己的）"},
+    {jp:"姉（あね）",zh:"姊姊（自己的）"},{jp:"弟（おとうと）",zh:"弟弟"},
+    {jp:"妹（いもうと）",zh:"妹妹"}]},
+  { label:"鼓勵・讚美", emoji:"🌟", words:[
+    {jp:"すごいですね",zh:"好厲害喔！"},{jp:"さすがですね",zh:"真不愧是你！"},
+    {jp:"上手（じょうず）ですね",zh:"做得很好呢！"},{jp:"いいですね",zh:"很好耶！"},
+    {jp:"頑張（がんば）りましたね",zh:"你很努力呢！"},{jp:"頑張（がんば）って",zh:"加油！"},
+    {jp:"ごゆっくりどうぞ",zh:"請慢用／請慢慢來"}]},
   { label:"人物・外表", emoji:"👤", words:[
     {jp:"かっこいい",zh:"帥"},{jp:"かわいい",zh:"可愛"},
     {jp:"明（あか）るい",zh:"開朗"},{jp:"背（せ）が高（たか）い",zh:"個子高"},
