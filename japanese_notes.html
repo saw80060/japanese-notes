@@ -16,7 +16,7 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
 .header h1{font-size:22px;font-weight:900;color:#fff;margin-bottom:16px}
 
 /* TABS */
-.tabs{display:flex;justify-content:center;gap:4px}
+.tabs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
 .tab-btn{padding:10px 20px;border:none;background:transparent;color:#aaa;font-weight:700;font-size:13.5px;cursor:pointer;border-radius:10px 10px 0 0;transition:all 0.15s;font-family:inherit}
 .tab-btn.active{background:#fff;color:#1a1a2e}
 
@@ -92,8 +92,12 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
 @media(max-width:500px){
   .row{grid-template-columns:1fr;gap:4px}
   .pairs-grid{grid-template-columns:1fr}
-  .tab-btn{padding:8px 12px;font-size:12px}
+  .tab-btn{padding:8px 9px;font-size:12px}
 }
+.art-text{background:#fffaf5;border:1px dashed #fdba74;border-radius:10px;padding:12px 14px;font-size:16px;line-height:2.4}
+.art-text p{margin:0 0 10px}
+.art-text p:last-child{margin:0}
+.art-empty{color:#9a3412;opacity:.7;font-size:13px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -106,6 +110,7 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
     <button class="tab-btn" onclick="switchTab('patterns')">📐 文型</button>
     <button class="tab-btn" onclick="switchTab('grammar')">📖 文法</button>
     <button class="tab-btn" onclick="switchTab('vocab')">🔤 單字</button>
+    <button class="tab-btn" onclick="switchTab('reading')">📰 閱讀</button>
   </div>
 </div>
 
@@ -121,6 +126,8 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
     <button class="sit-btn" onclick="switchSit('shrine',this,'#b45309')">⛩️ 神社・寺廟</button>
     <button class="sit-btn" onclick="switchSit('shopping',this,'#be185d')">🛍️ 購物</button>
     <button class="sit-btn" onclick="switchSit('restaurant',this,'#15803d')">🍜 餐廳用餐</button>
+    <button class="sit-btn" onclick="switchSit('directions',this,'#0e7490')">🧭 問路</button>
+    <button class="sit-btn" onclick="switchSit('rental',this,'#b91c1c')">🚗 租車</button>
     <button class="sit-btn" onclick="switchSit('daily',this,'#6d28d9')">💬 日常用語</button>
   </div>
 
@@ -333,9 +340,157 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
         <div class="row"><div class="row-jp">キャンセルしないでいただけますか。</div><div class="row-zh">可以不要取消嗎？</div></div>
       </div>
     </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#dcfce7" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#15803d">客人常用</span>
+        <span class="acc-icon" style="color:#15803d">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>予約<rt>よやく</rt></ruby>していませんが、<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか。</div><div class="row-zh">我沒預約，可以嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>何<rt>なに</rt></ruby>がおすすめですか。</div><div class="row-zh">有什麼推薦的？</div></div>
+        <div class="row"><div class="row-jp">これ、<ruby>辛<rt>から</rt></ruby>いですか。</div><div class="row-zh">這個會辣嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>子<rt>こ</rt></ruby>どもも<ruby>食<rt>た</rt></ruby>べられますか。</div><div class="row-zh">小孩也可以吃嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>子<rt>こ</rt></ruby>ども<ruby>用<rt>よう</rt></ruby>のイス／<ruby>食器<rt>しょっき</rt></ruby>はありますか。</div><div class="row-zh">有小孩用的椅子／餐具嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>注文<rt>ちゅうもん</rt></ruby>いいですか。</div><div class="row-zh">可以點餐了嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>追加<rt>ついか</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="row-zh">請幫我加點。</div></div>
+        <div class="row"><div class="row-jp"><ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="row-zh">請結帳。</div></div>
+        <div class="row"><div class="row-jp">カード<ruby>使<rt>つか</rt></ruby>えますか。</div><div class="row-zh">可以刷卡嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>時間制限<rt>じかんせいげん</rt></ruby>はありますか。</div><div class="row-zh">有時間限制嗎？</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#dcfce7" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#15803d">店員常說的話</span>
+        <span class="acc-icon" style="color:#15803d">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp">いらっしゃいませ。ご<ruby>予約<rt>よやく</rt></ruby>のお<ruby>客様<rt>きゃくさま</rt></ruby>ですか。</div><div class="row-zh">歡迎光臨，有預約嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>何名様<rt>なんめいさま</rt></ruby>ですか。</div><div class="row-zh">請問幾位？</div></div>
+        <div class="row"><div class="row-jp"><ruby>禁煙席<rt>きんえんせき</rt></ruby>と<ruby>喫煙席<rt>きつえんせき</rt></ruby>、どちらがよろしいですか。</div><div class="row-zh">禁菸區還是吸菸區？</div></div>
+        <div class="row"><div class="row-jp">ご<ruby>注文<rt>ちゅうもん</rt></ruby>がお<ruby>決<rt>き</rt></ruby>まりでしたら、お<ruby>伺<rt>うかが</rt></ruby>いします。</div><div class="row-zh">決定好的話，我來幫您點餐。</div></div>
+        <div class="row"><div class="row-jp">こちらの<ruby>商品<rt>しょうひん</rt></ruby>は<ruby>少<rt>すこ</rt></ruby>し<ruby>辛<rt>から</rt></ruby>いです。</div><div class="row-zh">這道菜稍微辣一點。</div></div>
+        <div class="row"><div class="row-jp">お<ruby>子様<rt>おこさま</rt></ruby>でも<ruby>食<rt>た</rt></ruby>べやすいです。</div><div class="row-zh">小朋友也容易入口。</div></div>
+        <div class="row"><div class="row-jp">ご<ruby>注文<rt>ちゅうもん</rt></ruby>は<ruby>以上<rt>いじょう</rt></ruby>でよろしいですか。</div><div class="row-zh">點餐到這邊可以嗎？</div></div>
+        <div class="row"><div class="row-jp">お<ruby>会計<rt>かいけい</rt></ruby>はレジでお<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="row-zh">請到櫃檯結帳。</div></div>
+        <div class="row"><div class="row-jp"><ruby>現金<rt>げんきん</rt></ruby>のみとなっております。</div><div class="row-zh">只收現金。</div></div>
+      </div>
+    </div>
   </div>
 
   <!-- 日常 -->
+  <!-- 問路 -->
+  <div id="sit-directions" class="sit-panel">
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">左轉・右轉・直走</span>
+        <span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がります。</div><div class="row-zh">右轉。</div></div>
+        <div class="row"><div class="row-jp"><ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がります。</div><div class="row-zh">左轉。</div></div>
+        <div class="row"><div class="row-jp">まっすぐ<ruby>行<rt>い</rt></ruby>きます。</div><div class="row-zh">直走。</div></div>
+        <div class="row"><div class="row-jp"><ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請右轉。</div></div>
+        <div class="row"><div class="row-jp">まっすぐ<ruby>行<rt>い</rt></ruby>ってください。</div><div class="row-zh">請直走。</div></div>
+        <div class="row"><div class="row-jp"><ruby>次<rt>つぎ</rt></ruby>の<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請在下一個路口右轉。（轉彎地點用「を」）</div></div>
+        <div class="row"><div class="row-jp">コンビニの<ruby>角<rt>かど</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請在便利商店的轉角右轉。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">第幾個～（一つ目・二つ目）</span>
+        <span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>一<rt>ひと</rt></ruby>つ<ruby>目<rt>め</rt></ruby>の<ruby>角<rt>かど</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請在第一個轉角左轉。</div></div>
+        <div class="row"><div class="row-jp"><ruby>二<rt>ふた</rt></ruby>つ<ruby>目<rt>め</rt></ruby>の<ruby>信号<rt>しんごう</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請在第二個紅綠燈處左轉。</div></div>
+        <div class="row"><div class="row-jp"><ruby>二<rt>ふた</rt></ruby>つ<ruby>目<rt>め</rt></ruby>の<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請在第二個路口右轉。</div></div>
+        <div class="row"><div class="row-jp"><ruby>三<rt>みっ</rt></ruby>つ<ruby>目<rt>め</rt></ruby></div><div class="row-zh">第三個</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">過馬路・過橋・走到底</span>
+        <span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>道<rt>みち</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>ります。</div><div class="row-zh">過馬路。</div></div>
+        <div class="row"><div class="row-jp"><ruby>横断歩道<rt>おうだんほどう</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>ってから、<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">過斑馬線之後，請左轉。</div></div>
+        <div class="row"><div class="row-jp"><ruby>橋<rt>はし</rt></ruby>を<ruby>渡<rt>わた</rt></ruby>って、まっすぐ<ruby>行<rt>い</rt></ruby>ってください。</div><div class="row-zh">過橋之後，請直走。</div></div>
+        <div class="row"><div class="row-jp"><ruby>突<rt>つ</rt></ruby>き<ruby>当<rt>あ</rt></ruby>たりにトイレがあります。</div><div class="row-zh">走到底有洗手間。（位置用「に」）</div></div>
+        <div class="row"><div class="row-jp"><ruby>突<rt>つ</rt></ruby>き<ruby>当<rt>あ</rt></ruby>たりを<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請走到底後右轉。（轉彎處用「を」）</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">目的地在哪裡</span>
+        <span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>銀行<rt>ぎんこう</rt></ruby>は<ruby>右側<rt>みぎがわ</rt></ruby>にあります。</div><div class="row-zh">銀行在右邊。</div></div>
+        <div class="row"><div class="row-jp"><ruby>郵便局<rt>ゆうびんきょく</rt></ruby>はコンビニの<ruby>隣<rt>となり</rt></ruby>にあります。</div><div class="row-zh">郵局在便利商店旁邊。</div></div>
+        <div class="row"><div class="row-jp"><ruby>駅<rt>えき</rt></ruby>はホテルの<ruby>向<rt>む</rt></ruby>かいにあります。</div><div class="row-zh">車站在飯店對面。</div></div>
+        <div class="row"><div class="row-jp">すみません。<ruby>駅<rt>えき</rt></ruby>はどこですか。</div><div class="row-zh">不好意思，車站在哪裡？</div></div>
+        <div class="row"><div class="row-jp"><ruby>駅<rt>えき</rt></ruby>まで、どうやって<ruby>行<rt>い</rt></ruby>きますか。</div><div class="row-zh">要怎麼去車站？</div></div>
+        <div class="row"><div class="row-jp">ここから<ruby>遠<rt>とお</rt></ruby>いですか。</div><div class="row-zh">離這裡遠嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>歩<rt>ある</rt></ruby>いて<ruby>何分<rt>なんぷん</rt></ruby>ぐらいですか。</div><div class="row-zh">走路大約幾分鐘？</div></div>
+        <div class="row"><div class="row-jp"><ruby>歩<rt>ある</rt></ruby>いて<ruby>五分<rt>ごふん</rt></ruby>ぐらいです。</div><div class="row-zh">走路大約五分鐘。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">問路小對話・聽不懂時</span>
+        <span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp">すみません。<ruby>郵便局<rt>ゆうびんきょく</rt></ruby>はどこですか。</div><div class="row-zh">不好意思，郵局在哪裡？</div></div>
+        <div class="row"><div class="row-jp">この<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>行<rt>い</rt></ruby>ってください。それから、<ruby>一<rt>ひと</rt></ruby>つ<ruby>目<rt>め</rt></ruby>の<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="row-zh">請沿這條路直走，然後在第一個路口右轉。</div></div>
+        <div class="row"><div class="row-jp"><ruby>郵便局<rt>ゆうびんきょく</rt></ruby>は<ruby>左側<rt>ひだりがわ</rt></ruby>にあります。コンビニの<ruby>隣<rt>となり</rt></ruby>です。</div><div class="row-zh">郵局在左邊，便利商店旁邊。</div></div>
+        <div class="row"><div class="row-jp">すみません。もう<ruby>一度<rt>いちど</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="row-zh">不好意思，麻煩再說一次。</div></div>
+        <div class="row"><div class="row-jp">もう<ruby>少<rt>すこ</rt></ruby>しゆっくり<ruby>話<rt>はな</rt></ruby>してください。</div><div class="row-zh">請再說慢一點。</div></div>
+        <div class="row"><div class="row-jp"><ruby>一<rt>ひと</rt></ruby>つ<ruby>目<rt>め</rt></ruby>の<ruby>交差点<rt>こうさてん</rt></ruby>ですね。</div><div class="row-zh">是第一個路口，對吧？</div></div>
+        <div class="row"><div class="row-jp">ここを<ruby>右<rt>みぎ</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がるんですね。</div><div class="row-zh">是在這裡右轉，對吧？</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 租車 -->
+  <div id="sit-rental" class="sit-panel">
+    <div class="accordion">
+      <button class="acc-header" style="background:#fee2e2" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#b91c1c">租車櫃台會話</span>
+        <span class="acc-icon" style="color:#b91c1c">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp">すみません、<ruby>予約<rt>よやく</rt></ruby>した<ruby>余<rt>よ</rt></ruby>です。<ruby>予約番号<rt>よやくばんごう</rt></ruby>は123456です。</div><div class="row-zh">不好意思，我是預約的余先生，編號123456。</div></div>
+        <div class="row"><div class="row-jp"><ruby>国際免許証<rt>こくさいめんきょしょう</rt></ruby>と<ruby>翻訳文<rt>ほんやくぶん</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。</div><div class="row-zh">請出示國際駕照與翻譯文件。（店員）</div></div>
+        <div class="row"><div class="row-jp">コンパクトカーを<ruby>予約<rt>よやく</rt></ruby>しました。カーナビはありますか？</div><div class="row-zh">我預約的是小型車。有導航嗎？</div></div>
+        <div class="row"><div class="row-jp">ETCカードは<ruby>必要<rt>ひつよう</rt></ruby>ですか？</div><div class="row-zh">需要 ETC 卡嗎？（店員）</div></div>
+        <div class="row"><div class="row-jp">チャイルドシートもありますか？</div><div class="row-zh">也有兒童座椅嗎？</div></div>
+        <div class="row"><div class="row-jp">CDWに<ruby>入<rt>はい</rt></ruby>りますか？</div><div class="row-zh">要加入 CDW（免責補償）嗎？（店員）</div></div>
+        <div class="row"><div class="row-jp">ガソリンは<ruby>満<rt>まん</rt></ruby>タン<ruby>返<rt>がえ</rt></ruby>しですか？</div><div class="row-zh">是加滿油還車嗎？</div></div>
+        <div class="row"><div class="row-jp">レギュラーガソリンを<ruby>入<rt>い</rt></ruby>れてください。</div><div class="row-zh">請加普通汽油。（店員）</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#fee2e2" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#b91c1c">停車・導航・路線確認</span>
+        <span class="acc-icon" style="color:#b91c1c">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>駐車場<rt>ちゅうしゃじょう</rt></ruby>はどこですか。</div><div class="row-zh">停車場在哪裡？</div></div>
+        <div class="row"><div class="row-jp">この<ruby>道<rt>みち</rt></ruby>で<ruby>合<rt>あ</rt></ruby>っていますか。</div><div class="row-zh">這條路是對的嗎？（合う＋ています＝狀態）</div></div>
+        <div class="row"><div class="row-jp">カーナビに<ruby>入力<rt>にゅうりょく</rt></ruby>してもらえますか。</div><div class="row-zh">可以幫我輸入導航嗎？</div></div>
+        <div class="row"><div class="row-jp">ここに<ruby>車<rt>くるま</rt></ruby>を<ruby>停<rt>と</rt></ruby>めてもいいですか。</div><div class="row-zh">可以停在這裡嗎？</div></div>
+        <div class="row"><div class="row-jp"><ruby>有料<rt>ゆうりょう</rt></ruby>ですか。<ruby>無料<rt>むりょう</rt></ruby>ですか。</div><div class="row-zh">要收費嗎？還是免費？</div></div>
+        <div class="row"><div class="row-jp">どっちに<ruby>行<rt>い</rt></ruby>けばいいですか。</div><div class="row-zh">要往哪邊走才好？</div></div>
+        <div class="row"><div class="row-jp"><ruby>徒歩<rt>とほ</rt></ruby>で<ruby>行<rt>い</rt></ruby>けますか。</div><div class="row-zh">可以走路去嗎？</div></div>
+        <div class="row"><div class="row-jp">5<ruby>分<rt>ふん</rt></ruby>ぐらいで<ruby>着<rt>つ</rt></ruby>きますよ。</div><div class="row-zh">大約5分鐘會到喔。</div></div>
+        <div class="row"><div class="row-jp"><ruby>向<rt>む</rt></ruby>こうに<ruby>見<rt>み</rt></ruby>えます。</div><div class="row-zh">在對面看得到。</div></div>
+        <div class="row"><div class="row-jp"><ruby>満<rt>まん</rt></ruby>タン<ruby>返<rt>がえ</rt></ruby>しですか。どこで<ruby>返<rt>かえ</rt></ruby>せばいいですか。</div><div class="row-zh">要加滿油還車嗎？在哪裡還車？</div></div>
+      </div>
+    </div>
+  </div>
+
   <div id="sit-daily" class="sit-panel">
     <div class="accordion">
       <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
@@ -414,6 +569,110 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
         <div class="row"><div class="row-jp"><ruby>上手<rt>じょうず</rt></ruby>ですね。</div><div class="row-zh">做得很好呢！</div></div>
         <div class="row"><div class="row-jp">いいですね。</div><div class="row-zh">很好耶！</div></div>
         <div class="row"><div class="row-jp"><ruby>頑張<rt>がんば</rt></ruby>りましたね。</div><div class="row-zh">你很努力呢！／辛苦了！</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">天氣・中暑・身體不適</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>今日<rt>きょう</rt></ruby>はとても<ruby>暑<rt>あつ</rt></ruby>いです。</div><div class="row-zh">今天非常熱。</div></div>
+        <div class="row"><div class="row-jp"><ruby>今日<rt>きょう</rt></ruby>は38℃まで<ruby>上<rt>あ</rt></ruby>がりました。</div><div class="row-zh">今天氣溫升到了38℃。</div></div>
+        <div class="row"><div class="row-jp"><ruby>水<rt>みず</rt></ruby>をたくさん<ruby>飲<rt>の</rt></ruby>んでください。</div><div class="row-zh">請多喝水。</div></div>
+        <div class="row"><div class="row-jp"><ruby>喉<rt>のど</rt></ruby>が<ruby>渇<rt>かわ</rt></ruby>きました。</div><div class="row-zh">我口渴了。</div></div>
+        <div class="row"><div class="row-jp"><ruby>無理<rt>むり</rt></ruby>をしないでください。</div><div class="row-zh">請不要勉強。</div></div>
+        <div class="row"><div class="row-jp"><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけてください。</div><div class="row-zh">請小心中暑。</div></div>
+        <div class="row"><div class="row-jp"><ruby>気分<rt>きぶん</rt></ruby>が<ruby>悪<rt>わる</rt></ruby>いです。</div><div class="row-zh">我覺得不舒服。</div></div>
+        <div class="row"><div class="row-jp"><ruby>頭<rt>あたま</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。</div><div class="row-zh">我頭痛。</div></div>
+        <div class="row"><div class="row-jp"><ruby>少<rt>すこ</rt></ruby>しめまいがします。</div><div class="row-zh">我有一點頭暈。</div></div>
+        <div class="row"><div class="row-jp"><ruby>涼<rt>すず</rt></ruby>しい<ruby>所<rt>ところ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>みましょう。</div><div class="row-zh">在涼快的地方休息吧。</div></div>
+        <div class="row"><div class="row-jp"><ruby>風邪<rt>かぜ</rt></ruby>を<ruby>引<rt>ひ</rt></ruby>きました。</div><div class="row-zh">感冒了。（用「引く」不是「なる」）</div></div>
+        <div class="row"><div class="row-jp"><ruby>熱<rt>ねつ</rt></ruby>が<ruby>出<rt>で</rt></ruby>ました。</div><div class="row-zh">發燒了。</div></div>
+        <div class="row"><div class="row-jp"><ruby>熱<rt>ねつ</rt></ruby>が<ruby>下<rt>さ</rt></ruby>がりました。</div><div class="row-zh">退燒了。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">味道偏好（口語）</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp">ちょっとしょっぱいです。</div><div class="row-zh">有點鹹。</div></div>
+        <div class="row"><div class="row-jp">このヨーグルトは<ruby>酸<rt>す</rt></ruby>っぱめです。</div><div class="row-zh">這個優格偏酸。（〜め＝偏〜）</div></div>
+        <div class="row"><div class="row-jp"><ruby>酸味<rt>さんみ</rt></ruby>が<ruby>強<rt>つよ</rt></ruby>めです。</div><div class="row-zh">酸味偏重。</div></div>
+        <div class="row"><div class="row-jp"><ruby>甘<rt>あま</rt></ruby>すぎます。</div><div class="row-zh">太甜了。（超過自己能接受的程度）</div></div>
+        <div class="row"><div class="row-jp"><ruby>味<rt>あじ</rt></ruby>が<ruby>濃<rt>こ</rt></ruby>いです。</div><div class="row-zh">味道重。（不一定只有鹹）</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">下班後・接送家人</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>って、<ruby>晩<rt>ばん</rt></ruby>ご<ruby>飯<rt>はん</rt></ruby>を<ruby>食<rt>た</rt></ruby>べます。</div><div class="row-zh">我回家，然後吃晚餐。</div></div>
+        <div class="row"><div class="row-jp">シャワーを<ruby>浴<rt>あ</rt></ruby>びて、<ruby>寝<rt>ね</rt></ruby>ます。</div><div class="row-zh">我洗完澡，然後睡覺。</div></div>
+        <div class="row"><div class="row-jp"><ruby>仕事<rt>しごと</rt></ruby>のあと、<ruby>何<rt>なに</rt></ruby>をしますか。</div><div class="row-zh">下班後，你會做什麼？</div></div>
+        <div class="row"><div class="row-jp">コンビニに<ruby>寄<rt>よ</rt></ruby>って、お<ruby>弁当<rt>べんとう</rt></ruby>を<ruby>買<rt>か</rt></ruby>います。</div><div class="row-zh">我順路去便利商店買便當。</div></div>
+        <div class="row"><div class="row-jp"><ruby>塾<rt>じゅく</rt></ruby>へ<ruby>息子<rt>むすこ</rt></ruby>を<ruby>迎<rt>むか</rt></ruby>えに<ruby>行<rt>い</rt></ruby>って、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ります。</div><div class="row-zh">去補習班接兒子，一起回家。</div></div>
+        <div class="row"><div class="row-jp"><ruby>残業中<rt>ざんぎょうちゅう</rt></ruby>の<ruby>妻<rt>つま</rt></ruby>を<ruby>車<rt>くるま</rt></ruby>で<ruby>迎<rt>むか</rt></ruby>えに<ruby>行<rt>い</rt></ruby>って、<ruby>一緒<rt>いっしょ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>ります。</div><div class="row-zh">開車去接正在加班的老婆，一起回家。</div></div>
+        <div class="row"><div class="row-jp"><ruby>一般的<rt>いっぱんてき</rt></ruby>に、<ruby>金曜<rt>きんよう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>は<ruby>近所<rt>きんじょ</rt></ruby>の<ruby>友達<rt>ともだち</rt></ruby>と<ruby>一緒<rt>いっしょ</rt></ruby>にお<ruby>酒<rt>さけ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みます。</div><div class="row-zh">一般來說，週五晚上我會和住很近的朋友一起喝酒。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">相席・禁止的說法</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>相席<rt>あいせき</rt></ruby>でもよろしいですか。</div><div class="row-zh">可以併桌嗎？（店員）</div></div>
+        <div class="row"><div class="row-jp"><ruby>相席<rt>あいせき</rt></ruby>はちょっと…</div><div class="row-zh">併桌的話有點…（婉拒）</div></div>
+        <div class="row"><div class="row-jp"><ruby>夜<rt>よる</rt></ruby>10<ruby>時<rt>じ</rt></ruby><ruby>以降<rt>いこう</rt></ruby>は<ruby>食<rt>た</rt></ruby>べないほうがいいよ。</div><div class="row-zh">晚上十點後最好別吃喔。</div></div>
+        <div class="row"><div class="row-jp"><ruby>歩<rt>ある</rt></ruby>きながらスマホを<ruby>使<rt>つか</rt></ruby>ってはいけません。</div><div class="row-zh">走路時不可以滑手機。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">時間・距離的說法</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>午前<rt>ごぜん</rt></ruby>9<ruby>時<rt>じ</rt></ruby>から11<ruby>時<rt>じ</rt></ruby>までドラマを<ruby>見<rt>み</rt></ruby>ます。</div><div class="row-zh">早上9點到11點看電視劇。</div></div>
+        <div class="row"><div class="row-jp"><ruby>午後<rt>ごご</rt></ruby>5<ruby>時<rt>じ</rt></ruby>までにレポートを<ruby>提出<rt>ていしゅつ</rt></ruby>します。</div><div class="row-zh">下午5點之前交報告。（までに＝截止期限）</div></div>
+        <div class="row"><div class="row-jp"><ruby>午後<rt>ごご</rt></ruby>7<ruby>時<rt>じ</rt></ruby>までアルバイトをします。</div><div class="row-zh">打工到晚上7點。（まで＝持續到）</div></div>
+        <div class="row"><div class="row-jp"><ruby>午前<rt>ごぜん</rt></ruby>9<ruby>時<rt>じ</rt></ruby>ごろ<ruby>友達<rt>ともだち</rt></ruby>と<ruby>会<rt>あ</rt></ruby>います。</div><div class="row-zh">大概早上9點和朋友碰面。（ごろ／頃，更口語）</div></div>
+        <div class="row"><div class="row-jp"><ruby>駅<rt>えき</rt></ruby>まで<ruby>徒歩<rt>とほ</rt></ruby>で5<ruby>分<rt>ふん</rt></ruby>くらいです。</div><div class="row-zh">到車站走路大概五分鐘。</div></div>
+        <div class="row"><div class="row-jp">ちょうど1<ruby>時間<rt>いちじかん</rt></ruby>かかりました。</div><div class="row-zh">剛好花了一個小時。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">〜不足（各種不夠）</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp">テスト<ruby>前<rt>まえ</rt></ruby>なのに、<ruby>練習不足<rt>れんしゅうぶそく</rt></ruby>です。</div><div class="row-zh">明明快考試了，還是練習不夠。</div></div>
+        <div class="row"><div class="row-jp"><ruby>毎日<rt>まいにち</rt></ruby>ねむくて、<ruby>睡眠不足<rt>すいみんぶそく</rt></ruby>です。</div><div class="row-zh">每天都很想睡，睡眠不足。</div></div>
+        <div class="row"><div class="row-jp"><ruby>最近<rt>さいきん</rt></ruby>、<ruby>不眠<rt>ふみん</rt></ruby>で<ruby>困<rt>こま</rt></ruby>っています。</div><div class="row-zh">最近失眠，很困擾。</div></div>
+        <div class="row"><div class="row-jp"><ruby>旅行<rt>りょこう</rt></ruby>したいけど、<ruby>貯金不足<rt>ちょきんぶそく</rt></ruby>です。</div><div class="row-zh">想去旅行，但存款不夠。</div></div>
+      </div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#ede9fe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#6d28d9">家人・職業・近況</span>
+        <span class="acc-icon" style="color:#6d28d9">+</span>
+      </button>
+      <div class="acc-body">
+        <div class="row"><div class="row-jp"><ruby>息子<rt>むすこ</rt></ruby>は5<ruby>歳<rt>ごさい</rt></ruby>です。</div><div class="row-zh">我兒子五歲。</div></div>
+        <div class="row"><div class="row-jp"><ruby>娘<rt>むすめ</rt></ruby>は3<ruby>歳<rt>さんさい</rt></ruby>です。</div><div class="row-zh">我女兒三歲。</div></div>
+        <div class="row"><div class="row-jp"><ruby>妻<rt>つま</rt></ruby>は<ruby>台湾人<rt>たいわんじん</rt></ruby>です。</div><div class="row-zh">我太太是台灣人。</div></div>
+        <div class="row"><div class="row-jp"><ruby>印刷会社<rt>いんさつがいしゃ</rt></ruby>の<ruby>営業<rt>えいぎょう</rt></ruby>です。</div><div class="row-zh">我是印刷公司的業務。</div></div>
+        <div class="row"><div class="row-jp"><ruby>姉<rt>あね</rt></ruby>は<ruby>看護師<rt>かんごし</rt></ruby>です。</div><div class="row-zh">姊姊是護士。</div></div>
+        <div class="row"><div class="row-jp"><ruby>弟<rt>おとうと</rt></ruby>は<ruby>試験中<rt>しけんちゅう</rt></ruby>です。</div><div class="row-zh">弟弟正在考試。（〜中＝進行中）</div></div>
+        <div class="row"><div class="row-jp"><ruby>今<rt>いま</rt></ruby>、<ruby>旅行<rt>りょこう</rt></ruby>です。</div><div class="row-zh">現在在旅行中。</div></div>
+        <div class="row"><div class="row-jp"><ruby>昨日<rt>きのう</rt></ruby>、<ruby>息子<rt>むすこ</rt></ruby>と<ruby>公園<rt>こうえん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。</div><div class="row-zh">昨天我和兒子去了公園。</div></div>
+        <div class="row"><div class="row-jp"><ruby>昨日<rt>きのう</rt></ruby>、<ruby>息子<rt>むすこ</rt></ruby>と<ruby>公園<rt>こうえん</rt></ruby>で<ruby>遊<rt>あそ</rt></ruby>んだ。</div><div class="row-zh">昨天和兒子在公園玩。（口語）</div></div>
       </div>
     </div>
   </div>
@@ -711,6 +970,72 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
         </div>
       </div></div>
     </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">見る vs 見える／聞く vs 聞こえる</span><span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body"><div style="padding:10px 14px">
+        <div class="tbl">
+          <div class="tbl-row tbl-head" style="grid-template-columns:1fr 1.2fr 1.6fr;background:#0e7490"><div class="tbl-cell"></div><div class="tbl-cell">意思</div><div class="tbl-cell">例</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.6fr"><div class="tbl-cell"><ruby>見<rt>み</rt></ruby><ruby>る<rt>を</rt></ruby></div><div class="tbl-cell">主動看</div><div class="tbl-cell">テレビを見ます</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.6fr"><div class="tbl-cell"><ruby>見<rt>み</rt></ruby><ruby>える<rt>が</rt></ruby></div><div class="tbl-cell">看得見</div><div class="tbl-cell">山が見えます</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.6fr"><div class="tbl-cell"><ruby>聞<rt>き</rt></ruby><ruby>く<rt>を</rt></ruby></div><div class="tbl-cell">主動聽</div><div class="tbl-cell">音楽を聞きます</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.6fr"><div class="tbl-cell"><ruby>聞<rt>き</rt></ruby><ruby>こえる<rt>が</rt></ruby></div><div class="tbl-cell">聽得到</div><div class="tbl-cell">声が聞こえません</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">助詞：位置用に、轉彎處用を</span><span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body"><div style="padding:10px 14px">
+        <div class="tbl">
+          <div class="tbl-row tbl-head" style="grid-template-columns:1fr 1.5fr;background:#0e7490"><div class="tbl-cell">用法</div><div class="tbl-cell">例</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.5fr"><div class="tbl-cell">存在位置：に</div><div class="tbl-cell">突き当たりにトイレがあります</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.5fr"><div class="tbl-cell">轉彎／經過處：を</div><div class="tbl-cell">突き当たりを右に曲がります</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.5fr"><div class="tbl-cell">過馬路・橋：を</div><div class="tbl-cell">横断歩道を渡ります</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">なる（變化）</span><span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body"><div style="padding:10px 14px">
+        <div class="tbl">
+          <div class="tbl-row tbl-head" style="grid-template-columns:1.2fr 1.5fr 1.2fr;background:#0e7490"><div class="tbl-cell">詞類</div><div class="tbl-cell">接法</div><div class="tbl-cell">例</div></div>
+          <div class="tbl-row" style="grid-template-columns:1.2fr 1.5fr 1.2fr"><div class="tbl-cell">い形容詞</div><div class="tbl-cell">去い＋くなりました</div><div class="tbl-cell">暑くなりました</div></div>
+          <div class="tbl-row" style="grid-template-columns:1.2fr 1.5fr 1.2fr"><div class="tbl-cell">な形容詞</div><div class="tbl-cell">＋になりました</div><div class="tbl-cell">元気になりました</div></div>
+          <div class="tbl-row" style="grid-template-columns:1.2fr 1.5fr 1.2fr"><div class="tbl-cell">名詞</div><div class="tbl-cell">＋になりました</div><div class="tbl-cell">春になりました</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">動詞四變化（たべる）</span><span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body"><div style="padding:10px 14px">
+        <div class="tbl">
+          <div class="tbl-row tbl-head" style="grid-template-columns:1fr 1.2fr 1.4fr;background:#0e7490"><div class="tbl-cell">形</div><div class="tbl-cell">寫法</div><div class="tbl-cell">意思</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.4fr"><div class="tbl-cell">現在肯定</div><div class="tbl-cell"><ruby>食<rt>た</rt></ruby>べます</div><div class="tbl-cell">我吃／會吃</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.4fr"><div class="tbl-cell">現在否定</div><div class="tbl-cell"><ruby>食<rt>た</rt></ruby>べません</div><div class="tbl-cell">我不吃</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.4fr"><div class="tbl-cell">過去肯定</div><div class="tbl-cell"><ruby>食<rt>た</rt></ruby>べました</div><div class="tbl-cell">我吃了</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.2fr 1.4fr"><div class="tbl-cell">過去否定</div><div class="tbl-cell"><ruby>食<rt>た</rt></ruby>べませんでした</div><div class="tbl-cell">我沒吃</div></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="accordion">
+      <button class="acc-header" style="background:#cffafe" onclick="toggleAcc(this)">
+        <span class="acc-title" style="color:#0e7490">い形容詞 vs な形容詞（接名詞・否定）</span><span class="acc-icon" style="color:#0e7490">+</span>
+      </button>
+      <div class="acc-body"><div style="padding:10px 14px">
+        <div class="tbl">
+          <div class="tbl-row tbl-head" style="grid-template-columns:1fr 1.3fr 1.5fr;background:#0e7490"><div class="tbl-cell"></div><div class="tbl-cell">接名詞／否定</div><div class="tbl-cell">例</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.3fr 1.5fr"><div class="tbl-cell">い形容詞</div><div class="tbl-cell">直接接名詞；〜くない</div><div class="tbl-cell"><ruby>高<rt>たか</rt></ruby>くないです</div></div>
+          <div class="tbl-row" style="grid-template-columns:1fr 1.3fr 1.5fr"><div class="tbl-cell">な形容詞</div><div class="tbl-cell">加な接名詞；〜ではありません</div><div class="tbl-cell"><ruby>静<rt>しず</rt></ruby>かではありません</div></div>
+        </div>
+      </div></div>
+    </div>
   </div>
 </div>
 
@@ -720,6 +1045,166 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
 <div id="tab-vocab" class="tab-panel">
   <input class="vocab-search" type="text" placeholder="搜尋單字… (日文 or 中文)" oninput="searchVocab(this.value)">
   <div id="vocab-list"></div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     TAB 5: 閱讀
+══════════════════════════════════════════ -->
+<div id="tab-reading" class="tab-panel">
+  <div style="font-size:13px;color:#888;margin:0 0 12px;line-height:1.6">老師提供的日文新聞短文：摘要、重點句、單字、文法。</div>
+  <div class="accordion">
+    <button class="acc-header" style="background:#ffedd5" onclick="toggleAcc(this)">
+      <span class="acc-title" style="color:#9a3412;line-height:2"><span style="font-size:12px;opacity:.75;font-weight:600">2026/08/31・天氣・新聞</span><br><ruby>危険<rt>きけん</rt></ruby>な<ruby>暑<rt>あつ</rt></ruby>さ　<ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけて</span>
+      <span class="acc-icon" style="color:#9a3412">+</span>
+    </button>
+    <div class="acc-body">
+      <div style="padding:12px 14px;line-height:1.7"><div style="font-weight:700;color:#9a3412;margin-bottom:4px">📝 摘要</div>日本九州到東北酷熱，多處超過38℃，熊本縣八代市達39.1℃。氣象廳表示酷熱可能持續；專家提醒避難生活等疲累的人更容易中暑，老人與小孩常沒察覺口渴，周圍的人要多留意。</div>
+      <div style="padding:4px 14px 12px"><div style="font-weight:700;color:#9a3412;margin-bottom:6px">📄 原文</div><div class="art-text" id="art-text-0"></div></div>
+      <div style="padding:4px 14px 0;font-weight:700;color:#9a3412">💬 重點句</div>
+      <div class="row"><div class="row-jp">38℃より<ruby>高<rt>たか</rt></ruby>くなりました。</div><div class="row-zh">變得比38℃還高。</div></div>
+      <div class="row"><div class="row-jp">39.1℃まで<ruby>上<rt>あ</rt></ruby>がりました。</div><div class="row-zh">升到了39.1℃。</div></div>
+      <div class="row"><div class="row-jp"><ruby>気象庁<rt>きしょうちょう</rt></ruby>によると、<ruby>危険<rt>きけん</rt></ruby>な<ruby>暑<rt>あつ</rt></ruby>さは26<ruby>日<rt>にち</rt></ruby>も<ruby>続<rt>つづ</rt></ruby>きそうです。</div><div class="row-zh">根據氣象廳，酷熱26日似乎也會持續。</div></div>
+      <div class="row"><div class="row-jp"><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby>になりやすくなっています。</div><div class="row-zh">變得容易中暑。</div></div>
+      <div style="padding:10px 14px 0;font-weight:700;color:#9a3412">🔤 單字</div>
+      <div class="row"><div class="row-jp"><ruby>危険<rt>きけん</rt></ruby></div><div class="row-zh">危險</div></div>
+      <div class="row"><div class="row-jp"><ruby>熱中症<rt>ねっちゅうしょう</rt></ruby></div><div class="row-zh">中暑</div></div>
+      <div class="row"><div class="row-jp"><ruby>被害<rt>ひがい</rt></ruby></div><div class="row-zh">災害、損害</div></div>
+      <div class="row"><div class="row-jp"><ruby>気象庁<rt>きしょうちょう</rt></ruby></div><div class="row-zh">氣象廳</div></div>
+      <div class="row"><div class="row-jp"><ruby>専門家<rt>せんもんか</rt></ruby></div><div class="row-zh">專家</div></div>
+      <div class="row"><div class="row-jp"><ruby>避難生活<rt>ひなんせいかつ</rt></ruby></div><div class="row-zh">避難生活</div></div>
+      <div class="row"><div class="row-jp">お<ruby>年寄<rt>としよ</rt></ruby>り</div><div class="row-zh">老年人</div></div>
+      <div class="row"><div class="row-jp"><ruby>喉<rt>のど</rt></ruby>が<ruby>渇<rt>かわ</rt></ruby>く</div><div class="row-zh">口渴</div></div>
+      <div class="row"><div class="row-jp"><ruby>気<rt>き</rt></ruby>がつく</div><div class="row-zh">察覺</div></div>
+      <div style="padding:10px 14px 12px;line-height:1.9"><div style="font-weight:700;color:#9a3412">📐 文法</div>・〜より高い（比〜高）<br>・〜まで上がる（升到〜）<br>・〜によると（根據〜）<br>・〜そうです（看起來會〜）<br>・〜やすい（容易〜）<br>・〜かもしれません（可能〜）</div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" style="background:#ffedd5" onclick="toggleAcc(this)">
+      <span class="acc-title" style="color:#9a3412;line-height:2"><span style="font-size:12px;opacity:.75;font-weight:600">2026/08/31・娛樂・新聞</span><br>USJに<ruby>新<rt>あたら</rt></ruby>しいエリア？ポケモン？ゼルダ？</span>
+      <span class="acc-icon" style="color:#9a3412">+</span>
+    </button>
+    <div class="acc-body">
+      <div style="padding:12px 14px;line-height:1.7"><div style="font-weight:700;color:#9a3412;margin-bottom:4px">📝 摘要</div>USJ 計畫在隔壁約6萬平方公尺的舊工廠用地打造新區域，預計投資約2000億～3000億日圓，是2001年開幕以來首次大幅擴張。內容尚未公布，粉絲猜測可能是寶可夢或薩爾達，最快2028年左右動工。</div>
+      <div style="padding:4px 14px 12px"><div style="font-weight:700;color:#9a3412;margin-bottom:6px">📄 原文</div><div class="art-text" id="art-text-1"></div></div>
+      <div style="padding:4px 14px 0;font-weight:700;color:#9a3412">💬 重點句</div>
+      <div class="row"><div class="row-jp"><ruby>新<rt>あたら</rt></ruby>しいエリアを<ruby>作<rt>つく</rt></ruby>る<ruby>予定<rt>よてい</rt></ruby>です。</div><div class="row-zh">預計打造新區域。</div></div>
+      <div class="row"><div class="row-jp"><ruby>何<rt>なに</rt></ruby>ができるかは、まだ<ruby>発表<rt>はっぴょう</rt></ruby>されていません。</div><div class="row-zh">會有什麼還沒公布。</div></div>
+      <div class="row"><div class="row-jp">これはまだ<ruby>予想<rt>よそう</rt></ruby>です。</div><div class="row-zh">這還只是猜測。</div></div>
+      <div class="row"><div class="row-jp"><ruby>今<rt>いま</rt></ruby>から<ruby>楽<rt>たの</rt></ruby>しみですね。</div><div class="row-zh">現在就很期待呢。</div></div>
+      <div style="padding:10px 14px 0;font-weight:700;color:#9a3412">🔤 單字</div>
+      <div class="row"><div class="row-jp"><ruby>土地<rt>とち</rt></ruby></div><div class="row-zh">土地</div></div>
+      <div class="row"><div class="row-jp"><ruby>予定<rt>よてい</rt></ruby></div><div class="row-zh">預定</div></div>
+      <div class="row"><div class="row-jp"><ruby>計画<rt>けいかく</rt></ruby></div><div class="row-zh">計畫</div></div>
+      <div class="row"><div class="row-jp"><ruby>場所<rt>ばしょ</rt></ruby></div><div class="row-zh">地點</div></div>
+      <div class="row"><div class="row-jp"><ruby>発表<rt>はっぴょう</rt></ruby></div><div class="row-zh">公布、發表</div></div>
+      <div class="row"><div class="row-jp"><ruby>予想<rt>よそう</rt></ruby></div><div class="row-zh">預測、猜測</div></div>
+      <div class="row"><div class="row-jp"><ruby>工事<rt>こうじ</rt></ruby></div><div class="row-zh">工程、施工</div></div>
+      <div class="row"><div class="row-jp"><ruby>可能性<rt>かのうせい</rt></ruby></div><div class="row-zh">可能性</div></div>
+      <div class="row"><div class="row-jp"><ruby>楽<rt>たの</rt></ruby>しませる</div><div class="row-zh">讓人開心</div></div>
+      <div style="padding:10px 14px 12px;line-height:1.9"><div style="font-weight:700;color:#9a3412">📐 文法</div>・〜予定です（預定〜）<br>・まだ〜ていません（還沒〜）<br>・〜と言われています（據說〜）<br>・〜可能性があります（有〜的可能）<br>・〜のでしょうか（會是〜嗎）</div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" style="background:#ffedd5" onclick="toggleAcc(this)">
+      <span class="acc-title" style="color:#9a3412;line-height:2"><span style="font-size:12px;opacity:.75;font-weight:600">2026/09/08・社會・健康</span><br><ruby>子<rt>こ</rt></ruby>どもの<ruby>睡眠不足<rt>すいみんぶそく</rt></ruby></span>
+      <span class="acc-icon" style="color:#9a3412">+</span>
+    </button>
+    <div class="acc-body">
+      <div style="padding:12px 14px;line-height:1.7"><div style="font-weight:700;color:#9a3412;margin-bottom:4px">📝 摘要</div>厚生勞動省建議小學生每天睡9～12小時、國高中生8～10小時，但調查顯示八成以上日本小孩睡眠不足。小三的なおと每晚12點才睡，早上起不來、沒食慾，媽媽希望他晚上10點睡、早上有精神起床。</div>
+      <div style="padding:4px 14px 12px"><div style="font-weight:700;color:#9a3412;margin-bottom:6px">📄 原文</div><div class="art-text" id="art-text-2"></div></div>
+      <div style="padding:4px 14px 0;font-weight:700;color:#9a3412">💬 重點句</div>
+      <div class="row"><div class="row-jp"><ruby>日本<rt>にほん</rt></ruby>の<ruby>子<rt>こ</rt></ruby>どもの80％<ruby>以上<rt>いじょう</rt></ruby>が<ruby>睡眠不足<rt>すいみんぶそく</rt></ruby>だそうです。</div><div class="row-zh">聽說八成以上的日本小孩睡眠不足。</div></div>
+      <div class="row"><div class="row-jp">ゲームをしたり、<ruby>宿題<rt>しゅくだい</rt></ruby>をしたりしています。</div><div class="row-zh">又是玩遊戲、又是寫作業。</div></div>
+      <div class="row"><div class="row-jp"><ruby>朝<rt>あさ</rt></ruby>はなかなか<ruby>起<rt>お</rt></ruby>きられません。</div><div class="row-zh">早上怎麼也起不來。</div></div>
+      <div class="row"><div class="row-jp"><ruby>元気<rt>げんき</rt></ruby>に<ruby>起<rt>お</rt></ruby>きてほしいと<ruby>思<rt>おも</rt></ruby>っています。</div><div class="row-zh">希望他能有精神地起床。</div></div>
+      <div style="padding:10px 14px 0;font-weight:700;color:#9a3412">🔤 單字</div>
+      <div class="row"><div class="row-jp"><ruby>睡眠不足<rt>すいみんぶそく</rt></ruby></div><div class="row-zh">睡眠不足</div></div>
+      <div class="row"><div class="row-jp"><ruby>調査<rt>ちょうさ</rt></ruby></div><div class="row-zh">調查</div></div>
+      <div class="row"><div class="row-jp"><ruby>両親<rt>りょうしん</rt></ruby></div><div class="row-zh">父母</div></div>
+      <div class="row"><div class="row-jp"><ruby>布団<rt>ふとん</rt></ruby></div><div class="row-zh">被褥</div></div>
+      <div class="row"><div class="row-jp"><ruby>夜中<rt>よなか</rt></ruby></div><div class="row-zh">半夜</div></div>
+      <div class="row"><div class="row-jp"><ruby>体<rt>からだ</rt></ruby>がだるい</div><div class="row-zh">身體倦怠</div></div>
+      <div class="row"><div class="row-jp"><ruby>食欲<rt>しょくよく</rt></ruby></div><div class="row-zh">食慾</div></div>
+      <div class="row"><div class="row-jp"><ruby>遅刻<rt>ちこく</rt></ruby></div><div class="row-zh">遲到</div></div>
+      <div style="padding:10px 14px 12px;line-height:1.9"><div style="font-weight:700;color:#9a3412">📐 文法</div>・〜によると〜そうです（傳聞）<br>・〜たり〜たりする（又〜又〜）<br>・〜ても（即使〜）<br>・なかなか〜ない（怎麼也不〜）<br>・〜てほしい（希望對方〜）</div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" style="background:#ffedd5" onclick="toggleAcc(this)">
+      <span class="acc-title" style="color:#9a3412;line-height:2"><span style="font-size:12px;opacity:.75;font-weight:600">2026/09/08・社會・生活</span><br><ruby>使<rt>つか</rt></ruby>わなくなった<ruby>学校<rt>がっこう</rt></ruby>の<ruby>制服<rt>せいふく</rt></ruby></span>
+      <span class="acc-icon" style="color:#9a3412">+</span>
+    </button>
+    <div class="acc-body">
+      <div style="padding:12px 14px;line-height:1.7"><div style="font-weight:700;color:#9a3412;margin-bottom:4px">📝 摘要</div>京都府宇治市蒐集不再使用的中學制服，轉交給需要的家庭。2025年度到2月底已送出約1500件。物價上漲，想要制服的家庭增加，市公所呼籲有需要的人多加利用。</div>
+      <div style="padding:4px 14px 12px"><div style="font-weight:700;color:#9a3412;margin-bottom:6px">📄 原文</div><div class="art-text" id="art-text-3"></div></div>
+      <div style="padding:4px 14px 0;font-weight:700;color:#9a3412">💬 重點句</div>
+      <div class="row"><div class="row-jp"><ruby>使<rt>つか</rt></ruby>わなくなった<ruby>制服<rt>せいふく</rt></ruby>をどうしていますか。</div><div class="row-zh">不再穿的制服你都怎麼處理？</div></div>
+      <div class="row"><div class="row-jp"><ruby>子<rt>こ</rt></ruby>どもがいる<ruby>家庭<rt>かてい</rt></ruby>を<ruby>助<rt>たす</rt></ruby>けるためです。</div><div class="row-zh">是為了幫助有小孩的家庭。</div></div>
+      <div class="row"><div class="row-jp"><ruby>制服<rt>せいふく</rt></ruby>がほしい<ruby>家庭<rt>かてい</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>えています。</div><div class="row-zh">想要制服的家庭也在增加。</div></div>
+      <div class="row"><div class="row-jp">ぜひ<ruby>使<rt>つか</rt></ruby>ってください。</div><div class="row-zh">請務必使用。</div></div>
+      <div style="padding:10px 14px 0;font-weight:700;color:#9a3412">🔤 單字</div>
+      <div class="row"><div class="row-jp"><ruby>制服<rt>せいふく</rt></ruby></div><div class="row-zh">制服</div></div>
+      <div class="row"><div class="row-jp"><ruby>卒業<rt>そつぎょう</rt></ruby></div><div class="row-zh">畢業</div></div>
+      <div class="row"><div class="row-jp"><ruby>集<rt>あつ</rt></ruby>める</div><div class="row-zh">蒐集</div></div>
+      <div class="row"><div class="row-jp"><ruby>渡<rt>わた</rt></ruby>す</div><div class="row-zh">交給</div></div>
+      <div class="row"><div class="row-jp"><ruby>家庭<rt>かてい</rt></ruby></div><div class="row-zh">家庭</div></div>
+      <div class="row"><div class="row-jp"><ruby>助<rt>たす</rt></ruby>ける</div><div class="row-zh">幫助</div></div>
+      <div class="row"><div class="row-jp"><ruby>値段<rt>ねだん</rt></ruby></div><div class="row-zh">價格</div></div>
+      <div class="row"><div class="row-jp"><ruby>増<rt>ふ</rt></ruby>える</div><div class="row-zh">增加</div></div>
+      <div class="row"><div class="row-jp"><ruby>市役所<rt>しやくしょ</rt></ruby></div><div class="row-zh">市公所</div></div>
+      <div style="padding:10px 14px 12px;line-height:1.9"><div style="font-weight:700;color:#9a3412">📐 文法</div>・〜なくなった（變得不再〜）<br>・〜てもらう（請別人〜）<br>・〜ためです（是為了〜）<br>・ぜひ〜てください（請務必〜）</div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" style="background:#ffedd5" onclick="toggleAcc(this)">
+      <span class="acc-title" style="color:#9a3412;line-height:2"><span style="font-size:12px;opacity:.75;font-weight:600">2026/10/10・經濟・物價</span><br>10<ruby>月<rt>がつ</rt></ruby>の<ruby>値上<rt>ねあ</rt></ruby>げ3100<ruby>以上<rt>いじょう</rt></ruby></span>
+      <span class="acc-icon" style="color:#9a3412">+</span>
+    </button>
+    <div class="acc-body">
+      <div style="padding:12px 14px;line-height:1.7"><div style="font-weight:700;color:#9a3412;margin-bottom:4px">📝 摘要</div>帝國資料銀行調查，10月有3153項品目漲價，以酒類與飲料最多（1399項），因啤酒類酒品稅金調高。其次是調味料，罐頭與冷凍食品也漲。公司表示材料與運費上升，之後可能還會漲。</div>
+      <div style="padding:4px 14px 12px"><div style="font-weight:700;color:#9a3412;margin-bottom:6px">📄 原文</div><div class="art-text" id="art-text-4"></div></div>
+      <div style="padding:4px 14px 0;font-weight:700;color:#9a3412">💬 重點句</div>
+      <div class="row"><div class="row-jp">また<ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>や<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>の<ruby>値段<rt>ねだん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がります。</div><div class="row-zh">食品和飲料又要漲價了。</div></div>
+      <div class="row"><div class="row-jp">3153の<ruby>品物<rt>しなもの</rt></ruby>の<ruby>値段<rt>ねだん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がることがわかりました。</div><div class="row-zh">得知有3153項商品要漲價。</div></div>
+      <div class="row"><div class="row-jp"><ruby>税金<rt>ぜいきん</rt></ruby>が<ruby>高<rt>たか</rt></ruby>くなるためです。</div><div class="row-zh">是因為稅金變高。</div></div>
+      <div class="row"><div class="row-jp">これからも<ruby>値段<rt>ねだん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がるかもしれません。</div><div class="row-zh">今後價格可能還會上漲。</div></div>
+      <div style="padding:10px 14px 0;font-weight:700;color:#9a3412">🔤 單字</div>
+      <div class="row"><div class="row-jp"><ruby>値上<rt>ねあ</rt></ruby>げ</div><div class="row-zh">漲價</div></div>
+      <div class="row"><div class="row-jp"><ruby>品物<rt>しなもの</rt></ruby></div><div class="row-zh">商品</div></div>
+      <div class="row"><div class="row-jp"><ruby>税金<rt>ぜいきん</rt></ruby></div><div class="row-zh">稅金</div></div>
+      <div class="row"><div class="row-jp"><ruby>発泡酒<rt>はっぽうしゅ</rt></ruby></div><div class="row-zh">發泡酒</div></div>
+      <div class="row"><div class="row-jp"><ruby>調味料<rt>ちょうみりょう</rt></ruby></div><div class="row-zh">調味料</div></div>
+      <div class="row"><div class="row-jp"><ruby>缶詰<rt>かんづめ</rt></ruby></div><div class="row-zh">罐頭</div></div>
+      <div class="row"><div class="row-jp"><ruby>冷凍食品<rt>れいとうしょくひん</rt></ruby></div><div class="row-zh">冷凍食品</div></div>
+      <div class="row"><div class="row-jp"><ruby>材料<rt>ざいりょう</rt></ruby></div><div class="row-zh">材料</div></div>
+      <div class="row"><div class="row-jp"><ruby>運<rt>はこ</rt></ruby>ぶ</div><div class="row-zh">運送</div></div>
+      <div style="padding:10px 14px 12px;line-height:1.9"><div style="font-weight:700;color:#9a3412">📐 文法</div>・〜ことがわかりました（得知〜）<br>・〜ためです（因為〜）<br>・〜くなる（變得〜）<br>・〜かもしれません（可能〜）</div>
+    </div>
+  </div>
+  <div class="accordion">
+    <button class="acc-header" style="background:#ffedd5" onclick="toggleAcc(this)">
+      <span class="acc-title" style="color:#9a3412;line-height:2"><span style="font-size:12px;opacity:.75;font-weight:600">2026/10/10・社會・安全</span><br>ベランダから<ruby>子<rt>こ</rt></ruby>どもが<ruby>落<rt>お</rt></ruby>ちる<ruby>事故<rt>じこ</rt></ruby></span>
+      <span class="acc-icon" style="color:#9a3412">+</span>
+    </button>
+    <div class="acc-body">
+      <div style="padding:12px 14px;line-height:1.7"><div style="font-weight:700;color:#9a3412;margin-bottom:4px">📝 摘要</div>東京9月與10月接連發生小孩從公寓陽台等高處墜落的事故。東京都提醒秋天不開冷氣、開窗變多，要注意：陽台不要放小孩能踩上去的東西，高處再加一道鎖也是好方法。</div>
+      <div style="padding:4px 14px 12px"><div style="font-weight:700;color:#9a3412;margin-bottom:6px">📄 原文</div><div class="art-text" id="art-text-5"></div></div>
+      <div style="padding:4px 14px 0;font-weight:700;color:#9a3412">💬 重點句</div>
+      <div class="row"><div class="row-jp"><ruby>事故<rt>じこ</rt></ruby>に<ruby>気<rt>き</rt></ruby>をつけてください。</div><div class="row-zh">請小心事故。</div></div>
+      <div class="row"><div class="row-jp">ベランダに<ruby>子<rt>こ</rt></ruby>どもが<ruby>乗<rt>の</rt></ruby>るような<ruby>物<rt>もの</rt></ruby>を<ruby>置<rt>お</rt></ruby>かないことが<ruby>大切<rt>たいせつ</rt></ruby>です。</div><div class="row-zh">重要的是陽台別放小孩會踩上去的東西。</div></div>
+      <div class="row"><div class="row-jp"><ruby>子<rt>こ</rt></ruby>どもが<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けないように、<ruby>高<rt>たか</rt></ruby>いところに<ruby>鍵<rt>かぎ</rt></ruby>をつけます。</div><div class="row-zh">為了讓小孩打不開窗，在高處加裝鎖。</div></div>
+      <div style="padding:10px 14px 0;font-weight:700;color:#9a3412">🔤 單字</div>
+      <div class="row"><div class="row-jp"><ruby>事故<rt>じこ</rt></ruby></div><div class="row-zh">事故</div></div>
+      <div class="row"><div class="row-jp"><ruby>落<rt>お</rt></ruby>ちる</div><div class="row-zh">掉落</div></div>
+      <div class="row"><div class="row-jp"><ruby>亡<rt>な</rt></ruby>くなる</div><div class="row-zh">過世</div></div>
+      <div class="row"><div class="row-jp"><ruby>窓<rt>まど</rt></ruby></div><div class="row-zh">窗戶</div></div>
+      <div class="row"><div class="row-jp"><ruby>鍵<rt>かぎ</rt></ruby></div><div class="row-zh">鎖、鑰匙</div></div>
+      <div class="row"><div class="row-jp"><ruby>置<rt>お</rt></ruby>く</div><div class="row-zh">放置</div></div>
+      <div class="row"><div class="row-jp"><ruby>続<rt>つづ</rt></ruby>く</div><div class="row-zh">持續</div></div>
+      <div class="row"><div class="row-jp">やり<ruby>方<rt>かた</rt></ruby></div><div class="row-zh">做法</div></div>
+      <div style="padding:10px 14px 12px;line-height:1.9"><div style="font-weight:700;color:#9a3412">📐 文法</div>・〜によると（根據〜）<br>・〜ないことが大切です（不〜很重要）<br>・〜ないように（為了不〜）<br>・〜ような（像〜那樣的）</div>
+    </div>
+  </div>
 </div>
 
 </div><!-- /content -->
@@ -771,9 +1256,8 @@ function parseJpToHtml(str) {
       if (plain) parts.push(esc(plain));
       parts.push(`<ruby>${esc(pm[2])}<rt>${esc(kana)}</rt></ruby>`);
     } else {
-      const plain = str.slice(lastIndex, start) + before;
-      if (plain) parts.push(esc(plain));
-      parts.push(`<ruby>${esc(before)}<rt>${esc(kana)}</rt></ruby>`);
+      // 前面沒有漢字（例：ユニバーサル・スタジオ・ジャパン（USJ））→ 照原樣顯示括號
+      parts.push(esc(str.slice(lastIndex, start) + m[0]));
     }
     lastIndex = m.index + m[0].length;
   }
@@ -846,6 +1330,48 @@ const patterns = [
   { pattern:"あまり〜ない", meaning:"不太〜／沒有很〜", note:"⚠️ あまり 一定要接否定！不能說「あまりおいしいです」",
     examples:[{jp:"あまりおいしくないです。",zh:"不太好吃。（い形容詞 → 〜くない）"},{jp:"あまりきれいじゃないです。",zh:"不太漂亮。（な形容詞 → 〜じゃない）"},{jp:"あまり高（たか）くないです。",zh:"不太貴。"},{jp:"あまり好（す）きじゃないです。",zh:"不太喜歡。"},{jp:"あまり食（た）べません。",zh:"不太吃。（動詞 → 〜ません）"},{jp:"あまりわかりません。",zh:"不太懂。"}],
     extra:[{label:"vs ちょっと",desc:"ちょっと高いです ＝ 有點貴（肯定句）／あまり高くないです ＝ 不太貴（接否定）"},{label:"vs 全然（ぜんぜん）",desc:"あまり〜ない ＝ 不太〜（還有一點點）／全然〜ない ＝ 完全不〜（零）"},{label:"程度スケール",desc:"とても ＞ すごく ＞ ちょっと ＞ あまり〜ない ＞ 全然〜ない"}]},
+  { pattern:"〜てみます／〜てみたいです", meaning:"試試看〜（嘗試做某事）", note:"動詞て形＋みます。みる要寫平假名。對方推薦時回「じゃあ、〜てみます」超好用",
+    examples:[{jp:"これ、おいしいですか。じゃあ、食（た）べてみます。",zh:"這個好吃嗎？那我吃吃看。"},{jp:"これを着（き）てみてもいいですか。",zh:"可以試穿這件嗎？"},{jp:"京都（きょうと）に行（い）ってみたいです。",zh:"我想去京都看看。"},{jp:"温泉（おんせん）に入（はい）ってみたいです。",zh:"我想泡泡溫泉。"},{jp:"食（た）べてみて！",zh:"吃吃看！（朋友之間）"},{jp:"日本（にほん）で何（なに）を食（た）べてみたいですか。",zh:"你在日本想吃吃看什麼？"}],
+    extra:[{label:"食べたい vs 食べてみたい",desc:"食べたい＝想吃／食べてみたい＝想吃吃看（嘗試的語感）"},{label:"〜てみてください",desc:"請試試看〜（建議對方）"},{label:"常搭配",desc:"食べてみます・飲んでみます・使ってみます・やってみます"}]},
+  { pattern:"〜ながら", meaning:"一邊〜一邊〜", note:"ます形去掉ます＋ながら；兩個動作同時進行，主要動作放後面",
+    examples:[{jp:"歩（ある）きながらスマホを使（つか）ってはいけません。",zh:"走路時不可以滑手機。"},{jp:"音楽（おんがく）を聞（き）きながら勉強（べんきょう）します。",zh:"一邊聽音樂一邊讀書。"}]},
+  { pattern:"いけません／だめです", meaning:"不可以〜", note:"行く→行ける→行けません＝走不通→引申為「不可以」。だめ＝口語；いけません＝正式；禁止です＝最強",
+    examples:[{jp:"ここで写真（しゃしん）を撮（と）ってはいけません。",zh:"這裡不可以拍照。"},{jp:"夜（よる）10時（じ）以降（いこう）は食（た）べないほうがいいよ。",zh:"晚上十點後最好別吃喔。"}]},
+  { pattern:"〜によると", meaning:"根據〜（資訊來源）", note:"接名詞，句尾常用「〜です／〜ます／〜そうです」",
+    examples:[{jp:"天気予報（てんきよほう）によると、明日（あした）も暑（あつ）いです。",zh:"根據天氣預報，明天也很熱。"},{jp:"ニュースによると、午後（ごご）から雨（あめ）が降（ふ）ります。",zh:"根據新聞，下午開始會下雨。"}]},
+  { pattern:"〜やすい", meaning:"容易〜", note:"ます形去ます＋やすい（反義：〜にくい）",
+    examples:[{jp:"暑（あつ）い日（ひ）は熱中症（ねっちゅうしょう）になりやすいです。",zh:"炎熱的日子容易中暑。"},{jp:"疲（つか）れていると、病気（びょうき）になりやすいです。",zh:"疲累時比較容易生病。"},{jp:"風邪（かぜ）を引（ひ）きやすいです。",zh:"容易感冒。"}]},
+  { pattern:"〜かもしれません", meaning:"可能〜、也許〜", note:"動詞・形容詞普通形＋かもしれません",
+    examples:[{jp:"午後（ごご）から雨（あめ）が降（ふ）るかもしれません。",zh:"下午可能會下雨。"},{jp:"明日（あした）も暑（あつ）いかもしれません。",zh:"明天可能也會很熱。"},{jp:"これからも値段（ねだん）が上（あ）がるかもしれません。",zh:"今後價格可能還會漲。"}]},
+  { pattern:"AよりB／〜より〜", meaning:"B比A更〜", note:"より＝比；基準放在より前面",
+    examples:[{jp:"昨日（きのう）より暑（あつ）いです。",zh:"比昨天熱。"},{jp:"台湾（たいわん）は日本（にほん）より暑（あつ）いです。",zh:"台灣比日本熱。"},{jp:"気温（きおん）は38℃より高（たか）くなりました。",zh:"氣溫變得比38℃還高。"}]},
+  { pattern:"〜くなりました／〜になりました", meaning:"變得〜了", note:"い形容詞去い＋くなりました；な形容詞・名詞＋になりました",
+    examples:[{jp:"暑（あつ）くなりました。",zh:"變熱了。"},{jp:"寒（さむ）くなりました。",zh:"變冷了。"},{jp:"元気（げんき）になりました。",zh:"恢復精神了。"},{jp:"春（はる）になりました。",zh:"春天到了。"}]},
+  { pattern:"〜まで上がる／下がる", meaning:"上升到〜／下降到〜", note:"上がる＝上升、上漲、變高；下がる＝下降、下跌、變低",
+    examples:[{jp:"気温（きおん）が39℃まで上（あ）がりました。",zh:"氣溫升到了39℃。"},{jp:"株価（かぶか）が下（さ）がりました。",zh:"股價跌了。"},{jp:"給料（きゅうりょう）が上（あ）がりました。",zh:"加薪了。"},{jp:"明日（あした）は気温（きおん）が下（さ）がります。",zh:"明天氣溫會下降。"}]},
+  { pattern:"〜て、〜ます（連接動作）", meaning:"〜之後〜（依序做兩件事）", note:"第15課口說：て形把兩個動作接起來，時態只在最後一個動詞",
+    examples:[{jp:"家（いえ）に帰（かえ）って、晩（ばん）ご飯（はん）を食（た）べます。",zh:"我回家，然後吃晚餐。"},{jp:"晩（ばん）ご飯（はん）を食（た）べて、テレビを見（み）ます。",zh:"吃完晚餐，然後看電視。"},{jp:"起（お）きて、水（みず）を飲（の）みます。",zh:"我起床後會喝水。"}]},
+  { pattern:"〜に迎えに行く", meaning:"去接〜", note:"接人：人を迎えに行く；加手段：車で迎えに行く",
+    examples:[{jp:"塾（じゅく）へ息子（むすこ）を迎（むか）えに行（い）きます。",zh:"去補習班接兒子。"},{jp:"妻（つま）を車（くるま）で迎（むか）えに行（い）きます。",zh:"開車去接老婆。"}]},
+  { pattern:"〜のように／〜のような", meaning:"像〜一樣", note:"名詞＋のように＋動詞／形容詞；修飾名詞時用「のような」",
+    examples:[{jp:"雪（ゆき）のように白（しろ）い。",zh:"像雪一樣白。"},{jp:"彼（かれ）の手（て）は氷（こおり）のように冷（つめ）たい。",zh:"他的手像冰一樣冰冷。"},{jp:"風（かぜ）のように走（はし）る。",zh:"像風一樣奔跑。"},{jp:"彼（かれ）は子供（こども）のように笑（わら）う。",zh:"他像孩子一樣笑。"},{jp:"彼（かれ）は子供（こども）のような笑（わら）い方（かた）をする。",zh:"他有像孩子一樣的笑法。"}],
+    extra:[{label:"のように vs のような",desc:"のように＝修飾動作／形容詞；のような＝修飾名詞"}]},
+  { pattern:"〜ていく", meaning:"漸漸〜下去", note:"表示事情往後持續進行或變化",
+    examples:[{jp:"悲（かな）しみが少（すこ）しずつ消（き）えていく。",zh:"悲傷漸漸消失。"},{jp:"日本語（にほんご）を勉強（べんきょう）していく。",zh:"會一直學下去。"}]},
+  { pattern:"〜ずに／〜ないで", meaning:"不〜就〜（沒做〜而〜）", note:"ずに是書面較文雅的說法，ないで更口語；する→せずに",
+    examples:[{jp:"朝（あさ）ごはんを食（た）べずに寝（ね）ました。",zh:"沒吃早餐就睡了。"},{jp:"何（なに）も言（い）わないで出（で）ていった。",zh:"什麼也沒說就出去了。"}]},
+  { pattern:"〜てる（口語縮略）／〜んだろう", meaning:"〜ている的口語／我在想〜吧", note:"ている→てる；のだろう→んだろう，用於自問或柔和的推測",
+    examples:[{jp:"どれくらい知（し）ってるんだろう。",zh:"我到底知道多少呢？"},{jp:"あの人（ひと）は何（なに）を考（かんが）えてるんだろう。",zh:"那個人在想什麼呢？"},{jp:"今（いま）どれくらい話（はな）せてるんだろう。",zh:"現在到底說得多好了呢？"}]},
+  { pattern:"〜ています（狀態）", meaning:"〜著／〜了（結果持續）", note:"進行中之外，也表示狀態持續。合っています＝是正確的狀態",
+    examples:[{jp:"この道（みち）で合（あ）っていますか。",zh:"這條路是對的嗎？"},{jp:"今（いま）、何（なに）をしていますか。",zh:"你現在在做什麼？"},{jp:"写真（しゃしん）を撮（と）っています。",zh:"正在拍照。"}]},
+  { pattern:"〜ばいいですか", meaning:"要怎麼做才好？", note:"動詞假定形＋いいですか，用來問方法或方向",
+    examples:[{jp:"どっちに行（い）けばいいですか。",zh:"要往哪邊走才好？"},{jp:"どこで返（かえ）せばいいですか。",zh:"要在哪裡還才好？"}]},
+  { pattern:"〜まで／〜までに", meaning:"到〜為止／在〜之前", note:"まで＝動作持續到；までに＝截止期限",
+    examples:[{jp:"午後（ごご）7時（じ）までアルバイトをします。",zh:"打工到晚上7點。"},{jp:"午後（ごご）5時（じ）までに宿題（しゅくだい）を出（だ）します。",zh:"下午5點之前交作業。"}]},
+  { pattern:"〜ごろ／〜くらい", meaning:"大約〜", note:"ごろ＝時間點（9時ごろ）；くらい／ぐらい＝時間長度或數量（5分くらい）",
+    examples:[{jp:"9時（じ）ごろ友達（ともだち）と会（あ）います。",zh:"大概9點和朋友碰面。"},{jp:"駅（えき）まで歩（ある）いて5分（ふん）くらいです。",zh:"走路到車站約五分鐘。"}]},
+  { pattern:"〜中（ちゅう）", meaning:"正在〜中", note:"名詞＋中，表示進行中的狀態",
+    examples:[{jp:"今（いま）、試験中（しけんちゅう）です。",zh:"現在在考試中。"},{jp:"残業中（ざんぎょうちゅう）の妻（つま）",zh:"正在加班的老婆"}]},
 ];
 
 function togglePattern(btn) {
@@ -886,6 +1412,149 @@ function renderPatterns(list) {
   }).join('');
 }
 document.getElementById('patterns-list').innerHTML = renderPatterns(patterns);
+
+// ── 閱讀：原文（自己貼上）────────────────
+// 把老師給的文章貼在下面對應的 ` ` 之間（第 1 個＝第 1 篇，依序對應）。
+// 格式沿用「漢字（かな）」，例如：熱中症（ねっちゅうしょう），會自動顯示成上方假名。
+// 換行會分段；內容不要包含 ` 這個符號。
+const articleTexts = [
+`
+25日（にち）も、九州（きゅうしゅう）から東北地方（とうほくちほう）まで、とても暑（あつ）くなりました。
+
+福岡県（ふくおかけん）や京都府（きょうとふ）、群馬県（ぐんまけん）などいろいろな所（ところ）で38℃より高（たか）くなりました。危険（きけん）な暑（あつ）さです。
+
+特（とく）に地震（じしん）で大（おお）きい被害（ひがい）があった熊本県八代市（くまもとけんやつしろし）では39.1℃まで上（あ）がりました。
+
+気象庁（きしょうちょう）によると、危険（きけん）な暑（あつ）さは26日（にち）も続（つづ）きそうです。
+
+専門家（せんもんか）は「避難生活（ひなんせいかつ）などで疲（つか）れている人（ひと）は、熱中症（ねっちゅうしょう）になりやすくなっています。
+
+お年寄（としよ）りや小（ちい）さい子（こ）どもは、暑（あつ）さや喉（のど）がかわいていることに気（き）がつかないことがあります。近（ちか）くにいる人（ひと）がよく見（み）てください」と話（はな）しています。
+
+東北地方（とうほくちほう）から東海地方（とうかいちほう）、北陸地方（ほくりくちほう）では、このあと雨（あめ）が強（つよ）く降（ふ）るかもしれません。
+
+気（き）をつけてください。
+21:08 曾雅婷-Michelle-阿金 USJに新（あたら）しいエリア？ポケモン？ゼルダ？
+
+ユニバーサル・スタジオ・ジャパン（USJ）が、大（おお）きな計画（けいかく）を考（かんが）えています。
+
+パークのとなりにある約（やく）6万（まん）平方（へいほう）メートルの土地（とち）を使（つか）って、新（あたら）しいエリアを作（つく）る予定（よてい）です。
+ここは、昔（むかし）、日本製鉄（にっぽんせいてつ）の工場（こうじょう）があった場所（ばしょ）です。
+
+新（あたら）しいエリアには、約（やく）2000億（おく）～3000億円（おくえん）のお金（かね）が使（つか）われる予定（よてい）です。
+
+また、USJが2001年（ねん）にオープンしてから、初（はじ）めてパークの土地（とち）を大（おお）きく広（ひろ）げる計画（けいかく）です。
+
+今（いま）、USJには毎年（まいとし）約（やく）1600万（まん）人（にん）が来（き）ます。
+
+そのため、新（あたら）しい場所（ばしょ）を作（つく）って、もっと多（おお）くのお客（きゃく）さんを楽（たの）しませたいと考（かんが）えています。
+
+しかし、新（あたら）しいエリアに何（なに）ができるかは、まだ発表（はっぴょう）されていません。
+
+ファンの間（あいだ）では、ポケモンやゼルダの伝説（でんせつ）が来（く）るのではないかと言（い）われています。
+
+でも、これはまだ予想（よそう）です。
+
+新（あたら）しいエリアは2028年（ねん）ごろから工事（こうじ）が始（はじ）まる可能性（かのうせい）があります。
+
+大阪（おおさか）にポケモンが来（く）るのでしょうか。
+それとも、ゼルダでしょうか。
+
+今（いま）から楽（たの）しみですね。
+
+`, // 1. 2026/08/31 危険な暑さ
+`
+ユニバーサル・スタジオ・ジャパン（USJ）が、大（おお）きな計画（けいかく）を考（かんが）えています。
+
+パークのとなりにある約（やく）6万（まん）平方（へいほう）メートルの土地（とち）を使（つか）って、新（あたら）しいエリアを作（つく）る予定（よてい）です。
+ここは、昔（むかし）、日本製鉄（にっぽんせいてつ）の工場（こうじょう）があった場所（ばしょ）です。
+
+新（あたら）しいエリアには、約（やく）2000億（おく）～3000億円（おくえん）のお金（かね）が使（つか）われる予定（よてい）です。
+
+また、USJが2001年（ねん）にオープンしてから、初（はじ）めてパークの土地（とち）を大（おお）きく広（ひろ）げる計画（けいかく）です。
+
+今（いま）、USJには毎年（まいとし）約（やく）1600万（まん）人（にん）が来（き）ます。
+
+そのため、新（あたら）しい場所（ばしょ）を作（つく）って、もっと多（おお）くのお客（きゃく）さんを楽（たの）しませたいと考（かんが）えています。
+
+しかし、新（あたら）しいエリアに何（なに）ができるかは、まだ発表（はっぴょう）されていません。
+
+ファンの間（あいだ）では、ポケモンやゼルダの伝説（でんせつ）が来（く）るのではないかと言（い）われています。
+
+でも、これはまだ予想（よそう）です。
+
+新（あたら）しいエリアは2028年（ねん）ごろから工事（こうじ）が始（はじ）まる可能性（かのうせい）があります。
+
+大阪（おおさか）にポケモンが来（く）るのでしょうか。
+それとも、ゼルダでしょうか。
+
+今（いま）から楽（たの）しみですね。
+`, // 2. 2026/08/31 USJに新しいエリア
+`
+厚生労働省（こうせいろうどうしょう）は、小学生（しょうがくせい）は毎日（まいにち）9時間（じかん）から12時間（じかん）、中学生（ちゅうがくせい）と高校生（こうこうせい）は8時間（じかん）から10時間（じかん）寝（ね）ることが大切（たいせつ）だと言（い）っています。
+
+しかし、調査（ちょうさ）によると、日本（にほん）の子（こ）どもの80％以上（いじょう）が睡眠不足（すいみんぶそく）だそうです。
+
+小学（しょうがく）3年生（ねんせい）のなおとさんは、毎晩（まいばん）12時（じ）ごろまで起（お）きています。両親（りょうしん）や兄（あに）、姉（あね）もまだ起（お）きているので、自分（じぶん）も寝（ね）たくないからです。
+
+お母（かあ）さんが「早（はや）く寝（ね）て」と言（い）っても、なおとさんはゲームをしたり、宿題（しゅくだい）をしたりしています。布団（ふとん）に入（はい）っても、怖（こわ）い夢（ゆめ）を見（み）て、夜中（よなか）に起（お）きることがあります。
+
+そのため、朝（あさ）はなかなか起（お）きられません。体（からだ）がだるくて食欲（しょくよく）もなく、学校（がっこう）に遅刻（ちこく）することもあります。
+
+お母（かあ）さんは、なおとさんに夜（よる）10時（じ）ごろ寝（ね）て、朝（あさ）は元気（げんき）に起（お）きてほしいと思（おも）っています。
+`, // 3. 2026/09/08 子どもの睡眠不足
+`
+ほかの子（こ）どもに使（つか）ってもらう
+
+みなさんは、子（こ）どもが卒業（そつぎょう）したあと、使（つか）わなくなった制服（せいふく）をどうしていますか。
+
+京都府宇治市（きょうとふ うじし）は、使（つか）わなくなった中学校（ちゅうがっこう）の制服（せいふく）などを集（あつ）めています。そして、制服（せいふく）が必要（ひつよう）な家庭（かてい）に渡（わた）しています。
+
+服（ふく）をリサイクルして、子（こ）どもがいる家庭（かてい）を助（たす）けるためです。
+
+2025年度（ねんど）は、2月（がつ）の終（お）わりまでに、約（やく）1500枚（まい）の服（ふく）を渡（わた）しました。
+
+最近（さいきん）は、物（もの）の値段（ねだん）が高（たか）くなっています。そのため、制服（せいふく）がほしい家庭（かてい）も増（ふ）えています。
+
+市役所（しやくしょ）は、「必要（ひつよう）な人（ひと）は、集（あつ）めた制服（せいふく）をぜひ使（つか）ってください」と話（はな）しています。
+`, // 4. 2026/09/08 使わなくなった学校の制服
+`
+10月（がつ）の値上（ねあ）げ3100以上（いじょう）
+
+また食（た）べ物（もの）や飲（の）み物（もの）の値段（ねだん）が上（あ）がります。
+
+帝国（ていこく）データバンクという会社（かいしゃ）が調（しら）べると、10月（がつ）に3153の品物（しなもの）の値段（ねだん）が上（あ）がることがわかりました。
+
+お酒（さけ）や飲（の）み物（もの）がいちばん多（おお）くて、1399の品物（しなもの）の値段（ねだん）が上（あ）がります。
+
+10月（がつ）1日（ついたち）から、ビールに似（に）た味（あじ）のお酒（さけ）、「発泡酒（はっぽうしゅ）」などにかかる税金（ぜいきん）が高（たか）くなるためです。
+
+次（つぎ）に多（おお）いのは、たれやしょうゆなどの「調味料（ちょうみりょう）」です。
+
+缶詰（かんづめ）や冷凍食品（れいとうしょくひん）なども上（あ）がります。
+
+調（しら）べた会社（かいしゃ）は「材料（ざいりょう）や品物（しなもの）を運（はこ）ぶためのお金（かね）などが、高（たか）くなっています。これからも値段（ねだん）が上（あ）がるかもしれません」と話（はな）しています。
+`, // 5. 2026/10/10 10月の値上げ
+`
+東京（とうきょう）では、9月（がつ）5歳（さい）の男（おとこ）の子（こ）が亡（な）くなりました。10月（がつ）も9歳（さい）の男（おとこ）の子（こ）が亡（な）くなりました。
+
+東京都（とうきょうと）は「秋（あき）はエアコンを使（つか）わなくなって窓（まど）を開（あ）けることが増（ふ）えます。事故（じこ）に気（き）をつけてください」と言（い）っています。
+
+東京都（とうきょうと）によると、事故（じこ）をなくすために、ベランダに子（こ）どもが乗（の）るような物（もの）を置（お）かないことが大切（たいせつ）です。
+
+子（こ）どもが窓（まど）を開（あ）けないように、高（たか）いところにもう1つ（ひとつ）鍵（かぎ）をつけるのもいいやり方（かた）です。
+`, // 6. 2026/10/10 ベランダからの事故
+];
+articleTexts.forEach((t, i) => {
+  const el = document.getElementById('art-text-' + i);
+  if (!el) return;
+  const paras = t.split(/\n\s*\n|\n/).map(x => x.trim()).filter(Boolean);
+  el.innerHTML = paras.length
+    ? paras.map(p => '<p>' + parseJpToHtml(p) + '</p>').join('')
+    : '<div class="art-empty">尚未貼上原文。打開 japanese_notes.html，搜尋「articleTexts」，把文章貼進對應的位置即可。</div>';
+});
+
+
 
 // ── VOCAB DATA ─────────────────────────────
 const vocab = [
@@ -998,6 +1667,111 @@ const vocab = [
     {jp:"撮影禁止（さつえいきんし）",zh:"禁止攝影"},
     {jp:"立入禁止（たちいりきんし）",zh:"禁止進入"},
     {jp:"順番（じゅんばん）",zh:"順序、輪到"}]},
+  { label:"指路・交通", emoji:"🧭", words:[
+    {jp:"交差点（こうさてん）",zh:"十字路口"},
+    {jp:"信号（しんごう）",zh:"紅綠燈"},
+    {jp:"角（かど）",zh:"轉角"},
+    {jp:"横断歩道（おうだんほどう）",zh:"斑馬線"},
+    {jp:"歩道橋（ほどうきょう）",zh:"人行天橋"},
+    {jp:"突（つ）き当（あ）たり",zh:"走到底、盡頭"},
+    {jp:"曲（ま）がる",zh:"轉彎"},
+    {jp:"渡（わた）る",zh:"越過、渡"},
+    {jp:"向（む）かい",zh:"對面"},
+    {jp:"隣（となり）",zh:"旁邊"},
+    {jp:"右側（みぎがわ）",zh:"右邊"},
+    {jp:"左側（ひだりがわ）",zh:"左邊"},
+    {jp:"着（つ）く",zh:"到、抵達"},
+    {jp:"到着（とうちゃく）",zh:"抵達（正式）"},
+    {jp:"着陸（ちゃくりく）",zh:"著陸"},
+    {jp:"所要時間（しょようじかん）",zh:"所需時間"}]},
+  { label:"天氣・身體", emoji:"🌡️", words:[
+    {jp:"危険（きけん）",zh:"危險"},
+    {jp:"暑（あつ）さ",zh:"炎熱"},
+    {jp:"熱中症（ねっちゅうしょう）",zh:"中暑"},
+    {jp:"被害（ひがい）",zh:"損害、災害"},
+    {jp:"気象庁（きしょうちょう）",zh:"氣象廳"},
+    {jp:"専門家（せんもんか）",zh:"專家"},
+    {jp:"お年寄（としよ）り",zh:"老年人"},
+    {jp:"喉（のど）が渇（かわ）く",zh:"口渴"},
+    {jp:"気（き）がつく",zh:"察覺"},
+    {jp:"気分（きぶん）が悪（わる）い",zh:"不舒服"},
+    {jp:"めまい",zh:"頭暈"},
+    {jp:"風邪（かぜ）を引（ひ）く",zh:"感冒"},
+    {jp:"完治（かんち）",zh:"痊癒"},
+    {jp:"熱（ねつ）が出（で）る",zh:"發燒"},
+    {jp:"熱（ねつ）が下（さ）がる",zh:"退燒"}]},
+  { label:"見える・聞こえる", emoji:"👀", words:[
+    {jp:"見（み）る",zh:"看（主動，用を）"},
+    {jp:"見（み）える",zh:"看得見（用が）"},
+    {jp:"聞（き）く",zh:"聽（主動，用を）"},
+    {jp:"聴（き）く",zh:"用心聆聽、欣賞"},
+    {jp:"聞（き）こえる",zh:"聽得到（用が）"},
+    {jp:"よく見（み）えません",zh:"看不太清楚"},
+    {jp:"よく聞（き）こえません",zh:"聽不太清楚"}]},
+  { label:"股市・物價", emoji:"📈", words:[
+    {jp:"株式市場（かぶしきしじょう）",zh:"股市"},
+    {jp:"株価（かぶか）",zh:"股價"},
+    {jp:"上（あ）がる",zh:"上升、上漲"},
+    {jp:"下（さ）がる",zh:"下降、下跌"},
+    {jp:"値上（ねあ）げ",zh:"漲價"},
+    {jp:"値段（ねだん）",zh:"價錢"},
+    {jp:"給料（きゅうりょう）",zh:"薪水"},
+    {jp:"税金（ぜいきん）",zh:"稅金"},
+    {jp:"調味料（ちょうみりょう）",zh:"調味料"}]},
+  { label:"其他補充", emoji:"📝", words:[
+    {jp:"独身（どくしん）",zh:"單身"},
+    {jp:"夜食（やしょく）",zh:"宵夜"},
+    {jp:"わがまま",zh:"任性"},
+    {jp:"言葉（ことば）",zh:"語言、詞語"},
+    {jp:"見（み）せる",zh:"給～看"},
+    {jp:"聞（き）かせる",zh:"讓～聽"},
+    {jp:"相席（あいせき）",zh:"併桌"},
+    {jp:"雰囲気（ふんいき）",zh:"氣氛"},
+    {jp:"冬休（ふゆやす）み",zh:"寒假"},
+    {jp:"迎（むか）える",zh:"迎接、接"},
+    {jp:"残業（ざんぎょう）",zh:"加班"},
+    {jp:"睡眠不足（すいみんぶそく）",zh:"睡眠不足"},
+    {jp:"制服（せいふく）",zh:"制服"},
+    {jp:"酸（す）っぱめ",zh:"偏酸"}]},
+  { label:"租車", emoji:"🚗", words:[
+    {jp:"予約（よやく）",zh:"預約"},
+    {jp:"国際免許証（こくさいめんきょしょう）",zh:"國際駕照"},
+    {jp:"翻訳文（ほんやくぶん）",zh:"翻譯文件"},
+    {jp:"カーナビ",zh:"導航"},
+    {jp:"チャイルドシート",zh:"兒童座椅"},
+    {jp:"満（まん）タン返（がえ）し",zh:"加滿油還車"},
+    {jp:"レギュラーガソリン",zh:"普通汽油"},
+    {jp:"保険（ほけん）",zh:"保險"},
+    {jp:"駐車場（ちゅうしゃじょう）",zh:"停車場"},
+    {jp:"停（と）める",zh:"停（車）"},
+    {jp:"入力（にゅうりょく）する",zh:"輸入"},
+    {jp:"合（あ）う",zh:"符合、正確"},
+    {jp:"有料（ゆうりょう）",zh:"收費"},
+    {jp:"無料（むりょう）",zh:"免費"},
+    {jp:"徒歩（とほ）",zh:"步行"}]},
+  { label:"職業・家庭・不足", emoji:"👨‍👩‍👧", words:[
+    {jp:"営業（えいぎょう）",zh:"業務"},
+    {jp:"看護師（かんごし）",zh:"護士"},
+    {jp:"弁護士（べんごし）",zh:"律師"},
+    {jp:"印刷会社（いんさつがいしゃ）",zh:"印刷公司"},
+    {jp:"練習不足（れんしゅうぶそく）",zh:"練習不夠"},
+    {jp:"睡眠不足（すいみんぶそく）",zh:"睡眠不足"},
+    {jp:"貯金不足（ちょきんぶそく）",zh:"存款不夠"},
+    {jp:"不眠（ふみん）",zh:"失眠"},
+    {jp:"昼寝（ひるね）",zh:"午睡"},
+    {jp:"提出（ていしゅつ）",zh:"提交"},
+    {jp:"安全第一（あんぜんだいいち）",zh:"安全第一"}]},
+  { label:"形容詞（練習卡）", emoji:"🎴", words:[
+    {jp:"静（しず）か（な）",zh:"安靜的"},
+    {jp:"有名（ゆうめい）（な）",zh:"有名的"},
+    {jp:"きれい（な）",zh:"漂亮、乾淨"},
+    {jp:"親切（しんせつ）（な）",zh:"親切的"},
+    {jp:"真面目（まじめ）（な）",zh:"認真的"},
+    {jp:"優（やさ）しい",zh:"溫柔的"},
+    {jp:"冷（つめ）たい",zh:"冰冷的"},
+    {jp:"甘（あま）い",zh:"甜的"},
+    {jp:"太陽（たいよう）",zh:"太陽"},
+    {jp:"笑顔（えがお）",zh:"笑容"}]},
 ];
 
 function renderVocab(filter) {
