@@ -98,9 +98,14 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
 .art-text p{margin:0 0 10px}
 .art-text p:last-child{margin:0}
 .art-empty{color:#9a3412;opacity:.7;font-size:13px;line-height:1.7}
+.tts-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:6px;border:1px solid #e2e2ea;border-radius:50%;background:#fff;cursor:pointer;font-size:14px;line-height:1;vertical-align:middle;padding:0}
+.tts-btn:hover{background:#f3f4f8}
+.tts-btn.playing{background:#1a1a2e;border-color:#1a1a2e}
+.tts-speed{position:fixed;right:14px;bottom:14px;z-index:50;padding:9px 14px;border:none;border-radius:999px;background:#1a1a2e;color:#fff;font-weight:700;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;font-family:inherit}
 </style>
 </head>
 <body>
+<button class="tts-speed" id="tts-speed" onclick="toggleTtsSpeed()">🔊 正常速度</button>
 
 <div class="header">
   <div class="header-sub">日本語 Study Notes</div>
@@ -139,7 +144,7 @@ rt{color:#d95a1a;font-weight:600;font-size:0.6em;letter-spacing:0.3px}
         <span class="acc-icon" style="color:#1d4ed8">+</span>
       </button>
       <div class="acc-body">
-        <div class="row"><div class="row-jp">旅行<ruby>（<rt></rt></ruby><ruby>りょこう<rt></rt></ruby>）はどうでしたか。</div><div class="row-zh">旅行怎麼樣？</div></div>
+        <div class="row"><div class="row-jp"><ruby>旅行<rt>りょこう</rt></ruby>はどうでしたか。</div><div class="row-zh">旅行怎麼樣？</div></div>
         <div class="row"><div class="row-jp"><ruby>楽<rt>たの</rt></ruby>しかったです。</div><div class="row-zh">很開心。</div></div>
         <div class="row"><div class="row-jp"><ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>かったです。</div><div class="row-zh">人很多。</div></div>
         <div class="row"><div class="row-jp"><ruby>食<rt>た</rt></ruby>べ<ruby>物<rt>もの</rt></ruby>がおいしかったです。</div><div class="row-zh">食物很好吃。</div></div>
@@ -1434,34 +1439,6 @@ const articleTexts = [
 東北地方（とうほくちほう）から東海地方（とうかいちほう）、北陸地方（ほくりくちほう）では、このあと雨（あめ）が強（つよ）く降（ふ）るかもしれません。
 
 気（き）をつけてください。
-21:08 曾雅婷-Michelle-阿金 USJに新（あたら）しいエリア？ポケモン？ゼルダ？
-
-ユニバーサル・スタジオ・ジャパン（USJ）が、大（おお）きな計画（けいかく）を考（かんが）えています。
-
-パークのとなりにある約（やく）6万（まん）平方（へいほう）メートルの土地（とち）を使（つか）って、新（あたら）しいエリアを作（つく）る予定（よてい）です。
-ここは、昔（むかし）、日本製鉄（にっぽんせいてつ）の工場（こうじょう）があった場所（ばしょ）です。
-
-新（あたら）しいエリアには、約（やく）2000億（おく）～3000億円（おくえん）のお金（かね）が使（つか）われる予定（よてい）です。
-
-また、USJが2001年（ねん）にオープンしてから、初（はじ）めてパークの土地（とち）を大（おお）きく広（ひろ）げる計画（けいかく）です。
-
-今（いま）、USJには毎年（まいとし）約（やく）1600万（まん）人（にん）が来（き）ます。
-
-そのため、新（あたら）しい場所（ばしょ）を作（つく）って、もっと多（おお）くのお客（きゃく）さんを楽（たの）しませたいと考（かんが）えています。
-
-しかし、新（あたら）しいエリアに何（なに）ができるかは、まだ発表（はっぴょう）されていません。
-
-ファンの間（あいだ）では、ポケモンやゼルダの伝説（でんせつ）が来（く）るのではないかと言（い）われています。
-
-でも、これはまだ予想（よそう）です。
-
-新（あたら）しいエリアは2028年（ねん）ごろから工事（こうじ）が始（はじ）まる可能性（かのうせい）があります。
-
-大阪（おおさか）にポケモンが来（く）るのでしょうか。
-それとも、ゼルダでしょうか。
-
-今（いま）から楽（たの）しみですね。
-
 `, // 1. 2026/08/31 危険な暑さ
 `
 ユニバーサル・スタジオ・ジャパン（USJ）が、大（おお）きな計画（けいかく）を考（かんが）えています。
@@ -1791,7 +1768,46 @@ function renderVocab(filter) {
   }).join('');
 }
 document.getElementById('vocab-list').innerHTML = renderVocab('');
-function searchVocab(val){ document.getElementById('vocab-list').innerHTML = renderVocab(val); }
+function searchVocab(val){ const l=document.getElementById('vocab-list'); l.innerHTML = renderVocab(val); addTTS(l); }
+// ── 🔊 語音朗讀（瀏覽器內建，Chrome 會用 Google 日本語）────
+let ttsRate = 1.0, jaVoice = null;
+try { if (localStorage.getItem('ttsSlow') === '1') ttsRate = 0.7; } catch(e) {}
+function pickVoice(){
+  if (!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang));
+  jaVoice = vs.find(v => /google/i.test(v.name)) || vs[0] || null;
+}
+if ('speechSynthesis' in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function updateSpeedBtn(){ const b=document.getElementById('tts-speed'); if(b) b.textContent = ttsRate<1 ? '🐢 慢速' : '🔊 正常速度'; }
+function toggleTtsSpeed(){ ttsRate = ttsRate<1 ? 1.0 : 0.7; updateSpeedBtn(); try { localStorage.setItem('ttsSlow', ttsRate<1?'1':'0'); } catch(e) {} }
+function readingOf(el){
+  const c = el.cloneNode(true);
+  c.querySelectorAll('.tts-btn').forEach(b => b.remove());
+  c.querySelectorAll('ruby').forEach(r => { const rt = r.querySelector('rt'); r.replaceWith(document.createTextNode(rt ? rt.textContent : r.textContent)); });
+  return c.textContent.replace(/[（(][^）)]*[）)]/g,'').replace(/[〜～]/g,'').replace(/\s+/g,' ').trim();
+}
+function speakEl(el, btn){
+  if (!('speechSynthesis' in window)) { const b=document.getElementById('tts-speed'); if(b) b.textContent='⚠️ 此瀏覽器不支援語音'; return; }
+  speechSynthesis.cancel();
+  document.querySelectorAll('.tts-btn.playing').forEach(b => b.classList.remove('playing'));
+  const u = new SpeechSynthesisUtterance(readingOf(el));
+  u.lang = 'ja-JP'; u.rate = ttsRate; if (jaVoice) u.voice = jaVoice;
+  btn.classList.add('playing');
+  u.onend = u.onerror = () => btn.classList.remove('playing');
+  speechSynthesis.speak(u);
+}
+function addTTS(root){
+  (root||document).querySelectorAll('.row-jp, .vocab-jp, .art-text p').forEach(el => {
+    if (el.querySelector(':scope > .tts-btn') || !readingOf(el)) return;
+    const b = document.createElement('button');
+    b.className='tts-btn'; b.type='button'; b.title='朗讀'; b.setAttribute('aria-label','朗讀'); b.textContent='🔊';
+    el.appendChild(b);
+  });
+}
+document.addEventListener('click', e => { const b = e.target.closest('.tts-btn'); if (!b) return; e.stopPropagation(); speakEl(b.parentElement, b); });
+updateSpeedBtn();
+addTTS();
+
 </script>
 </body>
 </html>
