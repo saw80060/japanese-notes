@@ -96,7 +96,9 @@ textarea{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8p
 .ans:focus{border-color:var(--accent);outline:none}
 .prev{min-height:1.4em;font-size:14px;color:var(--accent);margin-top:4px}
 .opts{display:grid;gap:8px}
-.opt{text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;cursor:pointer;font-family:inherit}
+.okey{flex:none;width:22px;height:22px;border-radius:6px;background:#ecebf3;color:#5b5975;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.otext{line-height:2.2}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;padding:6px 14px;min-height:50px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:15px;cursor:pointer;font-family:inherit}
 .opt.right{border-color:#86efac;background:var(--ok-bg);color:var(--ok);font-weight:700}
 .opt.wrong{border-color:#fca5a5;background:var(--ng-bg);color:var(--ng)}
 .bigplay{font-size:16px;padding:12px 18px;border-radius:12px;border:none;background:var(--accent-soft);color:var(--accent);font-weight:800;cursor:pointer;font-family:inherit}
@@ -888,6 +890,7 @@ function renderHome(){
   </details>
   <details class="box"><summary>⚙️ 設定・備份</summary>
     <div class="pad">
+      <p>作答方式：<button class="btn small" onclick="toggleMode()">${S.mode === 'type' ? '⌨️ 打字' : '☑️ 選擇題'}</button> <span class="muted">（選擇題比較快；想加強記憶可以改成打字）</span></p>
       <p>朗讀速度：<button class="btn small" onclick="toggleRate()">${S.rate < 1 ? '🐢 慢速' : '🔊 正常'}</button></p>
       <p class="muted">學習紀錄只存在這台裝置的瀏覽器裡。換手機或電腦時，可以用備份碼搬過去。</p>
       <button class="btn small" onclick="exportData()">產生備份碼</button>
@@ -926,6 +929,7 @@ function startUnitQuiz(kind, n){
     return {again: () => startUnitQuiz(kind, n)};
   });
 }
+function toggleMode(){ S.mode = S.mode === 'type' ? 'mc' : 'type'; saveS(); renderHome(); }
 function toggleRate(){ S.rate = S.rate < 1 ? 1 : 0.7; saveS(); renderHome(); }
 function exportData(){ const t = $('bk'); t.value = btoa(unescape(encodeURIComponent(JSON.stringify(S)))); t.select();
   try { navigator.clipboard.writeText(t.value).then(() => $('setmsg').textContent = '已複製備份碼。', () => $('setmsg').textContent = '已產生，請手動複製。'); } catch(e) { $('setmsg').textContent = '已產生，請手動複製。'; } }
@@ -958,10 +962,16 @@ function renderLesson(n){
 
 // ═════════ 出題 ═════════
 function typeFor(it){
+  const canListen = 'speechSynthesis' in window;
+  if (S.mode !== 'type') {
+    if (it.kind === 'c') return 'clozemc';
+    if (it.kind === 'd') return 'drillmc';
+    if (it.kind === 'k') return 'kanjimc';
+    return shuffle(['zh2jp','zh2jp','mc'].concat(canListen ? ['listen'] : ['mc']))[0];
+  }
   if (it.kind === 'c') return 'cloze';
   if (it.kind === 'd') return 'drill';
   if (it.kind === 'k') return 'kanji';
-  const canListen = 'speechSynthesis' in window;
   return shuffle(['type','type','mc'].concat(canListen ? ['listen'] : ['mc']))[0];
 }
 function makeQ(id, extra){ return Object.assign({id, type:typeFor(ITEMS[id])}, extra||{}); }
@@ -1010,6 +1020,46 @@ function distractors(it){
   const same = pool.filter(w => w.lesson === it.lesson), other = pool.filter(w => w.lesson !== it.lesson);
   return shuffle(same.slice(0,2).concat(other).slice(0,3).concat([it]));
 }
+const PARTICLES = ['は','が','を','に','で','へ','と','も','の','か','から','まで','や','より'];
+function optSet(correctHtml, correctKey, cands){
+  // cands: [{html, key}]；key 用來排除讀音重複的選項
+  const seen = new Set([correctKey]), out = [{html:correctHtml, ok:true}];
+  for (const c of cands) { if (out.length >= 4) break; if (!c.key || seen.has(c.key)) continue; seen.add(c.key); out.push({html:c.html, ok:false}); }
+  return shuffle(out);
+}
+function buildOpts(q, it){
+  if (q.type === 'mc' || q.type === 'listen') return distractors(it).map(w => ({html:esc(w.zh), ok:w.id === it.id}));
+  if (q.type === 'zh2jp') {
+    const seen = new Set([normalize(reading(it.jp))]);
+    const ws = distractors(it).filter(w => w.id === it.id || (!seen.has(normalize(reading(w.jp))) && seen.add(normalize(reading(w.jp)))));
+    return ws.map(w => ({html:ruby(w.jp), ok:w.id === it.id}));
+  }
+  if (q.type === 'clozemc') {
+    const ans = itemAnswer(it)[0], key = normalize(reading(ans)), bad = accepted(it);
+    let cands = [];
+    if (PARTICLES.includes(ans)) cands = shuffle(PARTICLES).map(p => ({html:p, key:normalize(p)}));
+    const others = Object.values(ITEMS).filter(x => x.kind === 'c' && x.id !== it.id).map(x => itemAnswer(x)[0]);
+    const near = shuffle(others.filter(a => !PARTICLES.includes(a) === !PARTICLES.includes(ans) && Math.abs(reading(a).length - reading(ans).length) <= 3));
+    cands = cands.concat(near.concat(shuffle(others)).map(a => ({html:ruby(a), key:normalize(reading(a))})));
+    return optSet(ruby(ans), key, cands.filter(c => !bad.has(c.key)));
+  }
+  if (q.type === 'drillmc') {
+    const ans = conj(it.jp, it.tag, it.form)[0], bad = accepted(it);
+    const fs = (it.tag === 'ai' || it.tag === 'ana') ? ADJ_FORMS : VERB_FORMS;
+    const un = formsUpTo(Math.max(it.lesson, ...Object.keys(S.lessons).map(Number)));
+    let cands = shuffle(fs.filter(f => f !== it.form)).sort((x,y) => un.includes(y) - un.includes(x)).map(f => conj(it.jp, it.tag, f)[0]);
+    if (it.tag === 'ai' || it.tag === 'ana') cands.push(it.jp + (it.tag === 'ana' ? 'です' : 'です'));
+    cands = cands.concat(shuffle(Object.values(ITEMS).filter(x => x.kind === 'd' && x.form === it.form && x.id !== it.id)).slice(0,6).map(x => conj(x.jp, x.tag, x.form)[0]));
+    return optSet(ruby(ans), normalize(reading(ans)), cands.map(a => ({html:ruby(a), key:normalize(reading(a))})).filter(c => !bad.has(c.key)));
+  }
+  if (q.type === 'kanjimc') {
+    const key = normalize(reading(it.jp));
+    const ks = Object.values(ITEMS).filter(x => x.kind === 'k' && x.id !== it.id);
+    const same = shuffle(ks.filter(x => x.lesson === it.lesson)), other = shuffle(ks.filter(x => x.lesson !== it.lesson));
+    return optSet(esc(reading(it.jp)), key, same.concat(other).map(x => ({html:esc(reading(x.jp)), key:normalize(reading(x.jp))})));
+  }
+  return [];
+}
 function renderQ(){
   const q = Q.qs[Q.i], it = ITEMS[q.id]; Q.answered = false;
   let body = '';
@@ -1022,11 +1072,17 @@ function renderQ(){
   else if (q.type === 'kanji') body = `<div class="qlabel">怎麼唸？${lapse}</div><div class="qprompt kanji">${esc(surface(it.jp))}</div><div class="qzh">（${esc(it.zh)}）</div>${inputHtml()}`;
   else if (q.type === 'drill') body = `<div class="qlabel">變化練習 ${lapse}</div>
       <div class="qprompt jp">${ruby(drillSource(it.jp, it.tag, it.form))}</div><div class="qzh">（${esc(it.zh)}）→ <b>${esc(FORMS[it.form])}</b></div>${inputHtml()}`;
+  else if (q.type === 'zh2jp') { q.opts = q.opts || buildOpts(q, it); body = `<div class="qlabel">用日文怎麼說？${lapse}</div><div class="qprompt">${esc(it.zh)}</div>${optsHtml(q)}`; }
+  else if (q.type === 'clozemc') { q.opts = q.opts || buildOpts(q, it); body = `<div class="qlabel">空格填什麼？${lapse}</div><div class="qzh">${esc(it.zh)}</div>
+      <div class="qprompt jp">${ruby(it.s).replace(/［.+?］/, '<span class="blank">？</span>')}</div>${optsHtml(q)}`; }
+  else if (q.type === 'drillmc') { q.opts = q.opts || buildOpts(q, it); body = `<div class="qlabel">變化練習 ${lapse}</div>
+      <div class="qprompt jp">${ruby(drillSource(it.jp, it.tag, it.form))}</div><div class="qzh">（${esc(it.zh)}）→ <b>${esc(FORMS[it.form])}</b></div>${optsHtml(q)}`; }
+  else if (q.type === 'kanjimc') { q.opts = q.opts || buildOpts(q, it); body = `<div class="qlabel">怎麼唸？${lapse}</div><div class="qprompt kanji">${esc(surface(it.jp))}</div><div class="qzh">（${esc(it.zh)}）</div>${optsHtml(q)}`; }
   else {
-    q.opts = q.opts || distractors(it);
+    q.opts = q.opts || buildOpts(q, it);
     const head = q.type === 'mc' ? `<div class="qlabel">這是什麼意思？${lapse}</div><div class="qprompt jp">${ruby(it.jp)} ${ttsBtn(it.jp)}</div>`
       : `<div class="qlabel">聽聽看，是什麼意思？${lapse}</div><div class="qprompt"><button class="bigplay" onclick="sayWord(ITEMS['${q.id}'].jp)">🔊 再聽一次</button></div>`;
-    body = head + `<div class="opts">${q.opts.map((o,i) => `<button class="opt" data-i="${i}" onclick="answerMC(${i})">${esc(o.zh)}</button>`).join('')}</div>`;
+    body = head + optsHtml(q);
   }
   view(progress + `<div class="card qcard">${body}<div id="fb"></div></div>`);
   if (q.type === 'listen') setTimeout(() => sayWord(it.jp), 250);
@@ -1035,6 +1091,11 @@ function renderQ(){
     inp.addEventListener('input', () => { const v = inp.value; $('prev').textContent = /[a-zA-Z]/.test(v) ? '→ ' + romaToHira(v) : ''; });
     inp.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); Q.answered ? nextQ() : answerType(); } }); }
 }
+function optsHtml(q){ return `<div class="opts">${q.opts.map((o,i) => `<button class="opt" data-i="${i}" onclick="answerMC(${i})"><span class="okey">${i+1}</span><span class="otext">${o.html}</span></button>`).join('')}</div>`; }
+document.addEventListener('keydown', e => {
+  if (!Q || !document.querySelector('.qcard') || e.target.tagName === 'INPUT') return;
+  if (!Q.answered && /^[1-4]$/.test(e.key) && document.querySelector('.opt')) answerMC(+e.key - 1);
+});
 function inputHtml(){ return `<input id="ans" class="ans" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="輸入假名或羅馬拼音">
   <div id="prev" class="prev"></div>
   <div class="row2"><button class="btn primary" id="chk" onclick="answerType()">確認</button><button class="btn" onclick="answerType(true)">不知道</button></div>`; }
@@ -1046,8 +1107,8 @@ function answerType(giveUp){
   finish(ok, user);
 }
 function answerMC(i){
-  if (Q.answered) return; const q = Q.qs[Q.i], it = ITEMS[q.id], ok = q.opts[i].id === it.id;
-  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (q.opts[+b.dataset.i].id === it.id) b.classList.add('right'); else if (+b.dataset.i === i) b.classList.add('wrong'); });
+  if (Q.answered) return; const q = Q.qs[Q.i], ok = !!(q.opts[i] && q.opts[i].ok); if (!q.opts[i]) return;
+  document.querySelectorAll('.opt').forEach(b => { b.disabled = true; if (q.opts[+b.dataset.i].ok) b.classList.add('right'); else if (+b.dataset.i === i) b.classList.add('wrong'); });
   finish(ok, '');
 }
 function finish(ok, user){
